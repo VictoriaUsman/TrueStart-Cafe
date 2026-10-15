@@ -1,6 +1,7 @@
 // test/shopify-sales.test.js
 const { test, mock } = require('node:test');
 const assert = require('node:assert');
+const { CANCELLED_ID_BATCH_SIZE } = require('../lib/shopify-cancelled-orders');
 const { fetchShopifySales, fetchNewVsReturning, fetchNewCustomersByMonth } = require('../lib/shopify-sales');
 
 function fakeShopifyQlResponse(rows, parseErrors = []) {
@@ -23,7 +24,7 @@ test('fetchShopifySales sends the ShopifyQL query as a GraphQL variable and retu
   });
   try {
     const rows = await fetchShopifySales({
-      shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30',
+      shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: [], dateFrom: '2026-06-03', dateTo: '2026-08-30',
     });
     assert.deepStrictEqual(rows, [{ day: '2026-08-25', orders: '136', gross_sales: '2783.78' }]);
     assert.match(capturedUrl, /^https:\/\/test\.myshopify\.com\/admin\/api\//);
@@ -83,10 +84,10 @@ test('fetchNewVsReturning sends the right ShopifyQL query and returns new/return
     };
   });
   try {
-    const result = await fetchNewVsReturning({ shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30' });
+    const result = await fetchNewVsReturning({ shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: [], dateFrom: '2026-06-03', dateTo: '2026-08-30' });
     assert.deepStrictEqual(result, { newCustomers: 6984, returningCustomers: 3777 });
-    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers WHERE order_id NOT IN \(123, 456\)/);
-    assert.match(capturedBody.variables.q, /SINCE 2026-06-03 UNTIL 2026-08-30/);
+    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers SINCE 2026-06-03 UNTIL 2026-08-30/);
+    assert.doesNotMatch(capturedBody.variables.q, /WHERE/);
   } finally {
     global.fetch = originalFetch;
   }
@@ -115,17 +116,42 @@ test('fetchNewCustomersByMonth sends a TIMESERIES month query and returns the ro
   });
   try {
     const rows = await fetchNewCustomersByMonth({
-      shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30',
+      shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: [], dateFrom: '2026-06-03', dateTo: '2026-08-30',
     });
     assert.deepStrictEqual(rows, [
       { month: '2026-06-01', new_customers: '412', returning_customers: '201' },
       { month: '2026-07-01', new_customers: '389', returning_customers: '255' },
     ]);
     assert.match(capturedBody.variables.q, /FROM sales/);
-    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers WHERE order_id NOT IN \(123, 456\)/);
-    assert.match(capturedBody.variables.q, /TIMESERIES month/);
+    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers TIMESERIES month/);
     assert.match(capturedBody.variables.q, /SINCE 2026-06-03 UNTIL 2026-08-30/);
     assert.match(capturedBody.variables.q, /ORDER BY month ASC/);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
+test('customer counts subtract what cancelled orders contributed, in batches', async () => {
+  const originalFetch = global.fetch;
+  const queries = [];
+  global.fetch = mock.fn(async (url, opts) => {
+    const q = JSON.parse(opts.body).variables.q;
+    queries.push(q);
+    const rows = q.includes('WHERE')
+      ? [{ month: '2026-10-01', new_customers: '2', returning_customers: '1' }]
+      : [{ month: '2026-09-01', new_customers: '50', returning_customers: '20' }, { month: '2026-10-01', new_customers: '10', returning_customers: '5' }];
+    return fakeShopifyQlResponse(rows);
+  });
+  try {
+    const ids = Array.from({ length: CANCELLED_ID_BATCH_SIZE + 1 }, (_, i) => String(i + 1));
+    const rows = await fetchNewCustomersByMonth({ shopDomain: 't.myshopify.com', accessToken: 'tok', cancelledOrderIds: ids, dateFrom: '2026-09-01', dateTo: '2026-10-14' });
+    assert.deepStrictEqual(rows, [
+      { month: '2026-09-01', new_customers: '50', returning_customers: '20' },
+      { month: '2026-10-01', new_customers: '6', returning_customers: '3' },
+    ]);
+    assert.strictEqual(queries.length, 3);
+    assert.strictEqual(queries.filter((q) => /WHERE order_id IN \(/.test(q)).length, 2);
+    assert.ok(queries.every((q) => /TIMESERIES month/.test(q)));
   } finally {
     global.fetch = originalFetch;
   }

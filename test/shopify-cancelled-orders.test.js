@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { fetchCancelledOrderIds, cancelledOrdersWhere } = require('../lib/shopify-cancelled-orders');
+const { fetchCancelledOrderIds, cancelledOrdersWhereBatches } = require('../lib/shopify-cancelled-orders');
 const { fetchNewCustomersByMonth } = require('../lib/shopify-sales');
 
 const options = { shopDomain: 'test.myshopify.com', accessToken: 'test' };
@@ -44,10 +44,10 @@ test('refuses malformed cancellation metadata', async (t) => {
   await assert.rejects(fetchCancelledOrderIds(options), /metadata/);
 });
 
-test('empty cancellation list has no filter; unsafe IDs are rejected', () => {
-  assert.equal(cancelledOrdersWhere([]), '');
-  assert.equal(cancelledOrdersWhere(['1', '1', '2']), ' WHERE order_id NOT IN (1, 2)');
-  assert.throws(() => cancelledOrdersWhere(['1) OR true']), /Invalid/);
+test('cancelled IDs are batched; empty list has no batches; unsafe IDs are rejected', () => {
+  assert.deepEqual(cancelledOrdersWhereBatches([]), []);
+  assert.deepEqual(cancelledOrdersWhereBatches(['1', '1', '2', '3'], 2), [' WHERE order_id IN (1, 2)', ' WHERE order_id IN (3)']);
+  assert.throws(() => cancelledOrdersWhereBatches(['1) OR true']), /Invalid/);
 });
 
 test('customer query never falls back to unfiltered counts after lookup failure', async (t) => {

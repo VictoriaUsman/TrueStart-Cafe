@@ -145,8 +145,9 @@ test('sync filters both CAC sources with one cancelled-order lookup and leaves s
   assert.equal(calls.filter((c) => c.query.includes('CancelledCacOrders')).length, 1);
   const queries = calls.filter((c) => c.variables?.q).map((c) => c.variables.q);
   const customerQueries = queries.filter((q) => q.includes('new_customers'));
-  assert.equal(customerQueries.length, 2);
-  for (const q of customerQueries) assert.match(q, /WHERE order_id NOT IN \(123\)/);
+  // Each customer source runs one unfiltered query plus one cancelled-ID batch.
+  assert.equal(customerQueries.length, 4);
+  assert.equal(customerQueries.filter((q) => /WHERE order_id IN \(123\)/.test(q)).length, 2);
   assert.doesNotMatch(queries.find((q) => q.includes('gross_sales')), /WHERE/);
 });
 

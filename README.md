@@ -55,12 +55,12 @@ Read-only comparison, using the same token as the sync:
 node --env-file=.env --env-file=.env.local scripts/verify-cancelled-cac.js 2026-10-01 2026-10-14
 ```
 
-On 15 October 2026, a live syntax check accepted `WHERE order_id NOT IN (0)` and
-returned the unadjusted October baseline of 3,495 new customers. The real
-cancelled-order comparison stopped at the access-scope check. Corrected counts
-and full-list query performance remain unverified until the sync token has the
-required access. Large cancellation histories create larger queries; a query
-limit or timeout fails the refresh rather than publishing a partial correction.
+Cancelled order IDs are sent to ShopifyQL in batches of 250 (`WHERE order_id IN (...)`),
+because a single query listing every ID exceeds ShopifyQL's length limit. Each new/returning
+flag belongs to one order, so the batch counts are summed and subtracted from the unfiltered
+totals, per month for the monthly trend. Corrected counts are unverified until the verifier
+has run against the live store; a query limit or timeout fails the refresh rather than
+publishing a partial correction.
 
 After updating the app's granted scopes and local/deployed token, run the verifier
 and inspect the before/after counts, then deploy and run the normal authenticated
