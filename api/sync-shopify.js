@@ -1,3 +1,4 @@
+const { fetchCancelledOrderIds } = require('../lib/shopify-cancelled-orders');
 // api/sync-shopify.js
 const { fetchShopifySales, fetchNewVsReturning, fetchNewCustomersByMonth } = require('../lib/shopify-sales');
 const { getAccessToken } = require('../lib/google-sheets-auth');
@@ -26,10 +27,15 @@ async function syncShopify(env) {
   const salesPromise = fetchShopifySales({
     shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN, dateFrom, dateTo,
   });
+  const cancelledOrderIds = fetchCancelledOrderIds({
+    shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN,
+  });
   const newVsReturningPromise = fetchNewVsReturning({
+    cancelledOrderIds,
     shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN, dateFrom, dateTo,
   });
   const newCustomersMonthlyPromise = fetchNewCustomersByMonth({
+    cancelledOrderIds,
     shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN, dateFrom, dateTo,
   });
 

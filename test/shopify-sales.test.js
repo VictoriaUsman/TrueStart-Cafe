@@ -23,7 +23,7 @@ test('fetchShopifySales sends the ShopifyQL query as a GraphQL variable and retu
   });
   try {
     const rows = await fetchShopifySales({
-      shopDomain: 'test.myshopify.com', accessToken: 'tok', dateFrom: '2026-06-03', dateTo: '2026-08-30',
+      shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30',
     });
     assert.deepStrictEqual(rows, [{ day: '2026-08-25', orders: '136', gross_sales: '2783.78' }]);
     assert.match(capturedUrl, /^https:\/\/test\.myshopify\.com\/admin\/api\//);
@@ -39,7 +39,7 @@ test('fetchShopifySales returns an empty array when tableData is null (no rows i
   const originalFetch = global.fetch;
   global.fetch = mock.fn(async () => fakeShopifyQlResponse(null));
   try {
-    const rows = await fetchShopifySales({ shopDomain: 'test.myshopify.com', accessToken: 'tok', dateFrom: '2026-06-03', dateTo: '2026-08-30' });
+    const rows = await fetchShopifySales({ shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30' });
     assert.deepStrictEqual(rows, []);
   } finally {
     global.fetch = originalFetch;
@@ -83,9 +83,9 @@ test('fetchNewVsReturning sends the right ShopifyQL query and returns new/return
     };
   });
   try {
-    const result = await fetchNewVsReturning({ shopDomain: 'test.myshopify.com', accessToken: 'tok', dateFrom: '2026-06-03', dateTo: '2026-08-30' });
+    const result = await fetchNewVsReturning({ shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30' });
     assert.deepStrictEqual(result, { newCustomers: 6984, returningCustomers: 3777 });
-    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers/);
+    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers WHERE order_id NOT IN \(123, 456\)/);
     assert.match(capturedBody.variables.q, /SINCE 2026-06-03 UNTIL 2026-08-30/);
   } finally {
     global.fetch = originalFetch;
@@ -96,7 +96,7 @@ test('fetchNewVsReturning returns zeros when there is no data in range', async (
   const originalFetch = global.fetch;
   global.fetch = mock.fn(async () => ({ ok: true, status: 200, json: async () => ({ data: { shopifyqlQuery: { tableData: null, parseErrors: [] } } }) }));
   try {
-    const result = await fetchNewVsReturning({ shopDomain: 'test.myshopify.com', accessToken: 'tok', dateFrom: '2026-06-03', dateTo: '2026-08-30' });
+    const result = await fetchNewVsReturning({ shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30' });
     assert.deepStrictEqual(result, { newCustomers: 0, returningCustomers: 0 });
   } finally {
     global.fetch = originalFetch;
@@ -115,14 +115,14 @@ test('fetchNewCustomersByMonth sends a TIMESERIES month query and returns the ro
   });
   try {
     const rows = await fetchNewCustomersByMonth({
-      shopDomain: 'test.myshopify.com', accessToken: 'tok', dateFrom: '2026-06-03', dateTo: '2026-08-30',
+      shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30',
     });
     assert.deepStrictEqual(rows, [
       { month: '2026-06-01', new_customers: '412', returning_customers: '201' },
       { month: '2026-07-01', new_customers: '389', returning_customers: '255' },
     ]);
     assert.match(capturedBody.variables.q, /FROM sales/);
-    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers/);
+    assert.match(capturedBody.variables.q, /SHOW new_customers, returning_customers WHERE order_id NOT IN \(123, 456\)/);
     assert.match(capturedBody.variables.q, /TIMESERIES month/);
     assert.match(capturedBody.variables.q, /SINCE 2026-06-03 UNTIL 2026-08-30/);
     assert.match(capturedBody.variables.q, /ORDER BY month ASC/);
@@ -135,7 +135,7 @@ test('fetchNewCustomersByMonth returns an empty array when there is no data in r
   const originalFetch = global.fetch;
   global.fetch = mock.fn(async () => fakeShopifyQlResponse(null));
   try {
-    const rows = await fetchNewCustomersByMonth({ shopDomain: 'test.myshopify.com', accessToken: 'tok', dateFrom: '2026-06-03', dateTo: '2026-08-30' });
+    const rows = await fetchNewCustomersByMonth({ shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30' });
     assert.deepStrictEqual(rows, []);
   } finally {
     global.fetch = originalFetch;
@@ -147,7 +147,7 @@ test('fetchShopifySales throws a descriptive error when ShopifyQL itself reports
   global.fetch = mock.fn(async () => fakeShopifyQlResponse(null, ["Column Not Found: Column 'bogus_field' not found"]));
   try {
     await assert.rejects(
-      () => fetchShopifySales({ shopDomain: 'test.myshopify.com', accessToken: 'tok', dateFrom: '2026-06-03', dateTo: '2026-08-30' }),
+      () => fetchShopifySales({ shopDomain: 'test.myshopify.com', accessToken: 'tok', cancelledOrderIds: ['123', '456'], dateFrom: '2026-06-03', dateTo: '2026-08-30' }),
       /ShopifyQL parse error: Column Not Found/
     );
   } finally {
