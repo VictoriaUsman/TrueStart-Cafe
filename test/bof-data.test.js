@@ -22,3 +22,11 @@ test('BOF data uses ad-set attribution for purchases, revenue and optional repor
   }, ['cost_per_action_type_omni_purchase']);
   assert.deepEqual(rows.map((r) => r.ad_id), ['1']);
 });
+
+test('BOF data requests effective_status so active ads can be identified', async (t) => {
+  t.mock.method(global, 'fetch', async (url) => {
+    assert.ok(new URL(url).searchParams.get('fields').split(',').includes('effective_status'));
+    return { ok: true, json: async () => ({ data: [] }) };
+  });
+  await fetchBofData({ WINDSOR_API_KEY: 'test' }, { dateFrom: '2026-09-15', dateTo: '2026-09-21' });
+});

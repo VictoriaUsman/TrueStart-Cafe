@@ -35,7 +35,7 @@ test('a valid range renders a table through the shared renderer', async () => {
     return ({
     ok: true,
     json: async () => ({ data: [{
-      account_id: '732629205086', ad_id: '1', ad_name: 'Ad',
+      account_id: '732629205086', ad_id: '1', ad_name: 'Ad', effective_status: 'ACTIVE',
       campaign: 'K-TS_UK_BOF_StarterMugs_ABO', spend: 400,
       actions_omni_purchase: 10, action_values_omni_purchase: 500,
     }] }),
@@ -71,4 +71,33 @@ test('a range with no delivered ads is a successful, zeroed result — not a rej
 
 test('a missing API key is refused before any fetch is attempted', async () => {
   await assert.rejects(() => bofRange({}, { from: '2026-09-01', to: '2026-09-07' }, now));
+});
+
+test('a custom range drops paused ads and reports the active-only policy', async () => {
+  const real = global.fetch;
+  global.fetch = async () => ({ ok: true, json: async () => ({ data: [
+    { account_id: '732629205086', ad_id: '1', ad_name: 'Live', effective_status: 'ACTIVE', campaign: 'K-TS_UK_BOF_StarterMugs_ABO', spend: 400, actions_omni_purchase: 10, action_values_omni_purchase: 500 },
+    { account_id: '732629205086', ad_id: '2', ad_name: 'Stopped', effective_status: 'PAUSED', campaign: 'K-TS_UK_BOF_StarterMugs_ABO', spend: 400, actions_omni_purchase: 10, action_values_omni_purchase: 500 },
+  ] }) });
+  try {
+    const result = await bofRange(env, { from: '2026-09-01', to: '2026-09-21' }, now);
+    assert.equal(result.counts.KILL, 1);
+    assert.match(result.html, /Live/);
+    assert.doesNotMatch(result.html, /Stopped/);
+    assert.match(result.html, /Current active ads; performance for the selected dates/);
+  } finally {
+    global.fetch = real;
+  }
+});
+
+test('a custom range with a missing status fails rather than showing unfiltered ads', async () => {
+  const real = global.fetch;
+  global.fetch = async () => ({ ok: true, json: async () => ({ data: [
+    { account_id: '732629205086', ad_id: '1', ad_name: 'Live', campaign: 'K-TS_UK_BOF_StarterMugs_ABO', spend: 400, actions_omni_purchase: 10, action_values_omni_purchase: 500 },
+  ] }) });
+  try {
+    await assert.rejects(bofRange(env, { from: '2026-09-01', to: '2026-09-21' }, now), /effective status/);
+  } finally {
+    global.fetch = real;
+  }
 });

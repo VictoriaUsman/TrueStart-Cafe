@@ -4,7 +4,8 @@ const { buildSnapshot, sevenDayWindow } = require('../../lib/transform/bof-rules
 const { bofView, renderBofTable } = require('../../lib/render/bof-rules');
 
 const now = new Date('2026-09-22T08:00:00Z');
-const options = { ...sevenDayWindow(now), timeZone: 'Europe/London', now };
+const eligibility = { eligibilityBasis: 'current-effective-active-v1', statusFetchedAt: now.toISOString(), sourceAdCount: 10, activeAdCount: 10, inactiveAdCount: 0, statusCoverageComplete: true };
+const options = { ...sevenDayWindow(now), timeZone: 'Europe/London', now, eligibility };
 const row = (over) => ({ ad_id: '1', ad_name: 'Ad', campaign: 'K-TS_UK_BOF_StarterMugs_ABO', spend: 10, actions_omni_purchase: 1, action_values_omni_purchase: 30, ...over });
 
 test('non-BOF ads are excluded from the table and counted in the note', () => {
