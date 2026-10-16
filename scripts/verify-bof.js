@@ -43,12 +43,21 @@ async function main() {
   console.log(JSON.stringify({
     ...window, timeZone, attribution: 'ad-set', rows: bof.length, cprChecked, roasChecked,
     campaigns: [...new Set(bof.map((row) => row.campaign))], mismatches,
+    // Delivery status per unique ad, for comparison against Ads Manager.
+    effectiveStatus: Object.fromEntries([...new Set(bof.map((row) => String(row.ad_id)))].map((id) => {
+      const statuses = [...new Set(bof.filter((row) => String(row.ad_id) === id).map((row) => row.effective_status ?? 'MISSING'))];
+      return [id, statuses.length === 1 ? statuses[0] : `CONFLICT: ${statuses.join(' / ')}`];
+    })),
+    // Rows per status (rows can repeat an ad), then unique ads per status for population checks.
+    uniqueAdsByStatus: Object.values(Object.fromEntries([...new Set(bof.map((row) => String(row.ad_id)))].map((id) => [id, bof.find((row) => String(row.ad_id) === id).effective_status ?? 'MISSING']))).reduce((acc, k) => { acc[k] = (acc[k] || 0) + 1; return acc; }, {}),
+    statusCounts: bof.reduce((acc, row) => { const k = row.effective_status ?? 'MISSING'; acc[k] = (acc[k] || 0) + 1; return acc; }, {}),
   }, null, 2));
   if (mismatches.length) process.exitCode = 1;
 }
 
-main().catch(() => {
-  // Never print API URLs or credentials if a request fails.
-  console.error('BOF verification failed. Check credentials, dates, and connector availability.');
+main().catch((error) => {
+  // Never print API URLs or credentials if a request fails: keep the message, redact keys.
+  const detail = String(error && error.message || error).replace(/api_key=[^&\s]+/g, 'api_key=REDACTED').slice(0, 300);
+  console.error(`BOF verification failed. Check credentials, dates, and connector availability. (${detail})`);
   process.exitCode = 1;
 });

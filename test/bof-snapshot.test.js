@@ -23,6 +23,8 @@ const env = {
 const INFO = JSON.stringify({
   dateFrom: '2026-09-15', dateTo: '2026-09-21',
   timeZone: 'Europe/London', asOf: '2026-09-22T06:50:00.000Z',
+  eligibilityBasis: 'current-effective-active-v1', statusFetchedAt: '2026-09-22T06:50:00.000Z',
+  sourceAdCount: 1, activeAdCount: 1, inactiveAdCount: 0, statusCoverageComplete: true,
 });
 
 // sheetBody may be a plain response body (used for every non-oauth request, as
@@ -131,4 +133,14 @@ test('writing a snapshot clears previous values first so a shorter list leaves n
       assert.ok(updates[1].updateCells.rows.length >= 1);
     }
   );
+});
+
+test('metadata that disagrees with the stored rows is rejected, never rendered as zero ads', async () => {
+  const claimsOne = JSON.stringify({ ...JSON.parse(INFO), sourceAdCount: 1, activeAdCount: 1, inactiveAdCount: 0 });
+  await withFakeFetch({ values: [[claimsOne]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
+  const badCounts = JSON.stringify({ ...JSON.parse(INFO), sourceAdCount: 5, activeAdCount: 1, inactiveAdCount: 1 });
+  await withFakeFetch({ values: [[badCounts, ], ['1', 'A', 'K-BOF_PDP-CBO', 'PDP', 1, 1, 1]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
+  const negative = JSON.stringify({ ...JSON.parse(INFO), sourceAdCount: 0, activeAdCount: -1, inactiveAdCount: 1 });
+  await withFakeFetch({ values: [[negative]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
+  await withFakeFetch({ values: [[INFO], ['1', 'A', 'K-BOF_PDP-CBO', 'PDP', 1, 1, 1], ['1', 'A', 'K-BOF_PDP-CBO', 'PDP', 1, 1, 1]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
 });

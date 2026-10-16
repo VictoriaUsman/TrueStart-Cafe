@@ -49,3 +49,12 @@ test('a legacy snapshot without eligibility metadata is shown as unavailable', (
   const legacy = { ...sevenDayWindow(now), timeZone: 'Europe/London', metricBasis: 'meta-purchase-adset-attribution-v1', asOf: now.toISOString(), ads: [] };
   assert.equal(bofView(legacy, now).counts, null);
 });
+
+test('snapshot construction and rendering reject metadata that does not match the ads', () => {
+  const { rows, eligibility } = prepareActiveAdRows([row({ ad_id: '1' }), row({ ad_id: '2', effective_status: 'PAUSED' })], now);
+  const options = { ...sevenDayWindow(now), timeZone: 'Europe/London', now };
+  assert.throws(() => buildSnapshot(rows, { ...options, eligibility: { ...eligibility, activeAdCount: 2, sourceAdCount: 3 } }), /does not match/);
+  const good = buildSnapshot(rows, { ...options, eligibility });
+  assert.notEqual(bofView(good, now).counts, null);
+  assert.equal(bofView({ ...good, ads: [] }, now).counts, null);
+});

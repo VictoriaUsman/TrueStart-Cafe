@@ -101,3 +101,13 @@ test('a custom range with a missing status fails rather than showing unfiltered 
     global.fetch = real;
   }
 });
+
+test('a malformed connector response is an error, not a successful empty range', async () => {
+  const real = global.fetch;
+  global.fetch = async () => ({ ok: true, json: async () => ({}) });
+  try {
+    await assert.rejects(bofRange(env, { from: '2026-01-01', to: '2026-01-07' }, now), /malformed response/);
+  } finally {
+    global.fetch = real;
+  }
+});

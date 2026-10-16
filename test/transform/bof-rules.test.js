@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { sevenDayWindow, buildSnapshot, productForAd } = require('../../lib/transform/bof-rules');
+const { sevenDayWindow, buildSnapshot: realBuildSnapshot, productForAd } = require('../../lib/transform/bof-rules');
 const { bofView } = require('../../lib/render/bof-rules');
 
 test('window uses account-local yesterday including month and DST boundaries', () => {
@@ -19,9 +19,14 @@ test('an ad name mentioning both products is Unknown, not a thrown error', () =>
 });
 
 const now = new Date('2026-09-11T08:00:00Z');
-const eligibility = { eligibilityBasis: 'current-effective-active-v1', statusFetchedAt: now.toISOString(), sourceAdCount: 10, activeAdCount: 10, inactiveAdCount: 0, statusCoverageComplete: true };
-const options = { ...sevenDayWindow(now), timeZone: 'Europe/London', now, eligibility };
-const { eligibility: _unused, ...noEligibility } = options;
+const options = { ...sevenDayWindow(now), timeZone: 'Europe/London', now };
+const noEligibility = { ...options, eligibility: null };
+const eligibilityFor = (rows) => {
+  const count = new Set(rows.map((r) => String(r.ad_id))).size;
+  return { eligibilityBasis: 'current-effective-active-v1', statusFetchedAt: now.toISOString(), sourceAdCount: count, activeAdCount: count, inactiveAdCount: 0, statusCoverageComplete: true };
+};
+// Snapshots in these tests are all-active, so the eligibility metadata is derived from the rows.
+const buildSnapshot = (rows, opts) => realBuildSnapshot(rows, { ...opts, eligibility: opts.eligibility === null ? undefined : eligibilityFor(rows) });
 
 test('same names remain separate by ad ID; same ID totals are summed', () => {
   const row = { ad_name: 'Taster', spend: 90, actions_omni_purchase: 8 };
