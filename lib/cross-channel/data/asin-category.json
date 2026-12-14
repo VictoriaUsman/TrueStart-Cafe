@@ -1,0 +1,2224 @@
+[
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2Q7B5X",
+    "title": "TrueStart Coffee Bundle, Energising Colombian, 1 Tin Can, 1 Bag",
+    "category": "Other / Unmapped",
+    "skus": [
+      "BUNCOL"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2MC88F",
+    "title": "TrueStart Coffee Bundle, Swiss Water Decaf, 1 Tin Can, 1 Bag",
+    "category": "Other / Unmapped",
+    "skus": [
+      "BUNDECAF"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2PNCCC",
+    "title": "TrueStart Coffee Beans Bundle, 3 Bags, Energising, Strong, Brazilian",
+    "category": "Beans",
+    "skus": [
+      "BUNDLE3XBEANS"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2TD41G",
+    "title": "TrueStart Ground Coffee Bundle, 3 Bags, Energising, Strong, Brazilian",
+    "category": "Ground",
+    "skus": [
+      "BUNDLE3XGROUND"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2R4SBF",
+    "title": "TrueStart Coffee Bags Bundle, 4 Pouch, 4 Varieties, 100 Bags",
+    "category": "Coffee Bags",
+    "skus": [
+      "BUNDLE4XBAGS"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2RBB1D",
+    "title": "TrueStart Coffee Beans Bundle, 4 Bags, 4 Varieties, 100% Arabica",
+    "category": "Beans",
+    "skus": [
+      "BUNDLE4XBEANS"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2P85R1",
+    "title": "TrueStart Ground Coffee Bundle, 4 Bags, 4 Varieties, 100% Arabica",
+    "category": "Ground",
+    "skus": [
+      "BUNDLE4XGROUND"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2PY65W",
+    "title": "TrueStart Instant Coffee Bundle, 4 Tin Cans, 4 Varieties",
+    "category": "Instant",
+    "skus": [
+      "BUNDLE4XINSTANT"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2NWPFB",
+    "title": "TrueStart Coffee Bundle, Energising Colombian, 1 Tin, 1 Bag, 1 Beans",
+    "category": "Other / Unmapped",
+    "skus": [
+      "BUNDLEHOTBEANS"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2SHCZT",
+    "title": "TrueStart Coffee Bundle, Energising Colombian, 1 Tin Can, 1 Bag, 1 Ground",
+    "category": "Other / Unmapped",
+    "skus": [
+      "BUNDLEHOTGROUND"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2QMFWB",
+    "title": "TrueStart Instant Coffee Bundle, Decaf & Lightly Caffeinated, 2 Tins",
+    "category": "Instant",
+    "skus": [
+      "BUNLOWCAF"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2R34Z5",
+    "title": "TrueStart Instant Coffee Bundle, Smooth & Strong, 2 Tin Cans",
+    "category": "Instant",
+    "skus": [
+      "BUNSMOOTHSTRONG"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FJ2PF81F",
+    "title": "TrueStart Coffee Bundle, Super Blend Strong, 1 Tin Can, 1 Bag",
+    "category": "Other / Unmapped",
+    "skus": [
+      "BUNSUPER"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09S5LLDKK",
+    "title": "TrueStart Coffee Bags, Smooth Energising Colombian, 1 Pack, 10 Loose Bags",
+    "category": "Coffee Bags",
+    "skus": [
+      "COFEC10BOX-FBM",
+      "COFEC10BOX"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08SL68MVP",
+    "title": "TrueStart Coffee Bags, Smooth Energising Colombian, 3 Pack, 30 Loose Bags",
+    "category": "Coffee Bags",
+    "skus": [
+      "COFEC10SRP3-FBM",
+      "COFEC10SRP3"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CGXJYC53",
+    "title": "TrueStart Coffee Bags, Smooth Energising Colombian, 1 Pack, 25 Loose Bags",
+    "category": "Coffee Bags",
+    "skus": [
+      "COFEC25LOOSE-FBM",
+      "COFEC25LOOSE"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09S3TCT5X",
+    "title": "TrueStart Coffee Bags, Energising Colombian, 300 Wrapped",
+    "category": "Coffee Bags",
+    "skus": [
+      "COFEC300BULK"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0F57V5F91",
+    "title": "TrueStart Coffee Bags, Lightly Caffeinated, 1 Pack, 25 Loose Bags",
+    "category": "Coffee Bags",
+    "skus": [
+      "COFLC25LOOSE-FBM",
+      "COFLC25LOOSE"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CGXK7N5D",
+    "title": "TrueStart Coffee Bags, Super Blend Strong, 1 Pack, 25 Loose Bags",
+    "category": "Coffee Bags",
+    "skus": [
+      "COFSB25LOOSE-FBM",
+      "COFSB25LOOSE"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CGXKWW8P",
+    "title": "TrueStart Coffee Bags, Swiss Water Decaf, 1 Pack, 25 Loose Bags",
+    "category": "Coffee Bags",
+    "skus": [
+      "COFSWD25LOOSE",
+      "COFSWD25LOOSE-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B010E5V6JE",
+    "title": "Milfresh Fairtrade Hot Chocolate Vending Powder, 10x1kg",
+    "category": "Other / Unmapped",
+    "skus": [
+      "FTMILCHOC"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09S3Z116S",
+    "title": "TrueStart Coffee Beans, Bright-Eyed Brazilian, 200g, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBBBBE200",
+      "HBBBBE200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJ64ZRG",
+    "title": "TrueStart Bright-Eyed Brazilian Coffee Beans for Bean-to-Cup, 6x200g",
+    "category": "Beans",
+    "skus": [
+      "HBBBBE200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09S3TRP13",
+    "title": "TrueStart Ground Coffee, Bright-Eyed Brazilian, 200g, 1 Pack",
+    "category": "Ground",
+    "skus": [
+      "HBBBGR200",
+      "HBBBGR200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJJ4Y5L",
+    "title": "TrueStart Bright-Eyed Brazilian Ground Coffee for Cafetiere, 6x200g",
+    "category": "Ground",
+    "skus": [
+      "HBBBGR200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0GVZHP9S9",
+    "title": "TrueStart Espresso Concentrate, Colombian, 1 Litre, 1 Pack",
+    "category": "Concentrate",
+    "skus": [
+      "HBCONC1L",
+      "HBCONC1L-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0GW1HPCLV",
+    "title": "TrueStart Espresso Concentrate, Colombian, 1 Litre, 6 Pack",
+    "category": "Concentrate",
+    "skus": [
+      "HBCONC1LCASE-FBM",
+      "HBCONC1LCASE"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08628BM2C",
+    "title": "TrueStart Coffee Beans, Smooth Energising Colombian, 1kg, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBECBE1KG",
+      "HBECBE1KG-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DJHH4QVT",
+    "title": "TrueStart Coffee Beans, Smooth Energising Colombian, 1kg, 6 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBECBE1KGCASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0871Q2BVS",
+    "title": "TrueStart Coffee Beans, Smooth Energising Colombian, 200g, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBECBE200-FBM",
+      "HBECBE200"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJLTSNQ",
+    "title": "TrueStart Smooth Colombian Coffee Beans for Bean-to-Cup Machines, 6x200g",
+    "category": "Beans",
+    "skus": [
+      "HBECBE200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08629YHFV",
+    "title": "TrueStart Ground Coffee, Smooth Energising Colombian, 1kg, 1 Pack",
+    "category": "Ground",
+    "skus": [
+      "HBECGR1KG",
+      "HBECGR1KG-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08718VYWB",
+    "title": "TrueStart Ground Coffee, Smooth Energising Colombian, 200g, 1 Pack",
+    "category": "Ground",
+    "skus": [
+      "HBECGR200",
+      "HBECGR200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJC3PNJ",
+    "title": "TrueStart Smooth Colombian Ground Coffee for Cafetiere & Moka Pot, 6x200g",
+    "category": "Ground",
+    "skus": [
+      "HBECGR200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJG3Z24",
+    "title": "TrueStart Heritage Edition Coffee Beans, Colombian Arabica Medium Roast 1kg",
+    "category": "Beans",
+    "skus": [
+      "HBHRBE1KG-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0BHZRBQNM",
+    "title": "TrueStart Instant Coffee, Smooth Original, 100g, 6 Pack, 330 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100CASE6",
+      "HBIN100CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0BHZQTCTF",
+    "title": "TrueStart Instant Coffee, Decaf, 100g, 6 Pack, 330 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100DCASE6",
+      "HBIN100DCASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0BHZSGYXP",
+    "title": "TrueStart Instant Coffee, Decaf, 100g, 1 Pack, 55 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100DTIN",
+      "HBIN100DTIN-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D82CFS8N",
+    "title": "TrueStart Instant Coffee, Decaf, 100g, 2 Pack, 110 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100DTINX2-FBM",
+      "HBIN100DTINX2"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF38VKY9",
+    "title": "TrueStart Instant Coffee, Decaf, 100g, 3 Pack, 165 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100DTINX3-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF3867YD",
+    "title": "TrueStart Instant Coffee, Decaf, 100g, 4 Pack, 220 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100DTINX4-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF35YC6K",
+    "title": "TrueStart Instant Coffee, Decaf, 100g, 5 Pack, 275 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100DTINX5-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CGXN31XY",
+    "title": "TrueStart Instant Coffee, Lightly Caffeinated, 100g, 6 Pack, 330 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100LCASE6",
+      "HBIN100LCASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CGXNH3QF",
+    "title": "TrueStart Instant Coffee, Lightly Caffeinated, 100g, 1 Pack, 55 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100LTIN-FBM",
+      "HBIN100LTIN"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D828PB8R",
+    "title": "TrueStart Instant Coffee, Lightly Caffeinated, 100g, 2 Pack, 110 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100LTINX2-FBM",
+      "HBIN100LTINX2"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF38ZH88",
+    "title": "TrueStart Instant Coffee, Lightly Caffeinated, 100g, 3 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100LTINX3-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF3JC4TY",
+    "title": "TrueStart Instant Coffee, Lightly Caffeinated, 100g, 4 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100LTINX4-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF35TF8N",
+    "title": "TrueStart Instant Coffee, Lightly Caffeinated, 100g, 5 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100LTINX5-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CGXKTLDW",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 100g, 6 Pack, 330 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100SCASE6",
+      "HBIN100SCASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CGXKZBD6",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 100g, 1 Pack, 55 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100STIN",
+      "HBIN100STIN-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D81P1KPL",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 100g, 2 Pack, 110 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100STINX2-FBM",
+      "HBIN100STINX2"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF366HDK",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 100g, 3 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100STINX3-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF33ZVDG",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 100g, 4 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100STINX4-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF36SF8F",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 100g, 5 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100STINX5-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B086XL9BLY",
+    "title": "TrueStart Instant Coffee, Smooth Original, 100g, 1 Pack, 55 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100TIN",
+      "HBIN100TIN-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D82GP56S",
+    "title": "TrueStart Instant Coffee, Smooth Original, 100g, 2 Pack, 110 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN100TINX2-FBM",
+      "HBIN100TINX2"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF35Y1F5",
+    "title": "TrueStart Instant Coffee, Smooth Original, 100g, 3 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100TINX3-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF36BBS8",
+    "title": "TrueStart Instant Coffee, Smooth Original, 100g, 4 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100TINX4-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF35QMGZ",
+    "title": "TrueStart Instant Coffee, Smooth Original, 100g, 5 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN100TINX5-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08CYBT89B",
+    "title": "TrueStart Instant Coffee, Smooth Original, 500g, 6 Pack, 1,650 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500CASE"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CZM2DLXG",
+    "title": "TrueStart Instant Coffee, Decaf, 500g, 6 Pack, 1,650 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500DCASE"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08Y4QTT25",
+    "title": "TrueStart Instant Coffee, Decaf, 500g, 1 Pack, 275 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500DTUB",
+      "HBIN500DTUB-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D823VKSK",
+    "title": "TrueStart Instant Coffee, Decaf, 500g, 2 Pack, 550 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500DTUBX2-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF37VQ6D",
+    "title": "TrueStart Instant Coffee, Decaf, 500g, 3 Pack, 825 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500DTUBX3-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CZM4PZDY",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 500g, 6 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN500SCASE"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CPGF9C3F",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 500g, 1 Pack, 275 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500STUB",
+      "HBIN500STUB-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D82FJDMR",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 500g, 2 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN500STUBX2-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF38JV3T",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 500g, 3 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN500STUBX3-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B086296L5C",
+    "title": "TrueStart Instant Coffee, Smooth Original, 500g, 1 Pack, 275 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500TUB",
+      "HBIN500TUB-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D82373CN",
+    "title": "TrueStart Instant Coffee, Smooth Original, 500g, 2 Pack, 550 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN500TUBX2-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DF35XCRQ",
+    "title": "TrueStart Instant Coffee, Smooth Original, 500g, 3 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN500TUBX3-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FMJ2YQGZ",
+    "title": "TrueStart Instant Coffee, Smooth Original, 750g, 6 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN750CASE-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FMHV6D85",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 750g, 6 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN750SCASE-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D828CYVV",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 750g, 1 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN750STUB",
+      "HBIN750STUB-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D82FK2G6",
+    "title": "TrueStart Instant Coffee, Smooth Original, 750g, 1 Pack",
+    "category": "Instant",
+    "skus": [
+      "HBIN750TUB",
+      "HBIN750TUB-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09FK8FTG1",
+    "title": "TrueStart Instant Coffee Sticks, Smooth Original, 200 Pieces",
+    "category": "Instant",
+    "skus": [
+      "HBINSACH200",
+      "HBINSACH200_FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0GYP975Q4",
+    "title": "TrueStart Instant Coffee Sticks, Smooth Original, 7 Pieces, 2g Each",
+    "category": "Instant",
+    "skus": [
+      "HBINSACH2X7"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09FK8G3Y1",
+    "title": "TrueStart Instant Coffee Sticks, Decaf, 200 Pieces",
+    "category": "Instant",
+    "skus": [
+      "HBINSACHD200",
+      "HBINSACHD200_FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0F57QCQX1",
+    "title": "TrueStart Coffee Beans, Lightly Caffeinated, 200g, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBLCBE200",
+      "HBLCBE200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJCR43N",
+    "title": "TrueStart Lightly Caffeinated Coffee Beans for Bean-to-Cup Machines, 6x200g",
+    "category": "Beans",
+    "skus": [
+      "HBLCBE200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0F5BVDV9N",
+    "title": "TrueStart Ground Coffee, Lightly Caffeinated, 200g, 1 Pack",
+    "category": "Ground",
+    "skus": [
+      "HBLCGR200",
+      "HBLCGR200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJKHTHN",
+    "title": "TrueStart Lightly Caffeinated Ground Coffee for Cafetiere & Moka Pot 6x200g",
+    "category": "Ground",
+    "skus": [
+      "HBLCGR200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DJHG4MG6",
+    "title": "TrueStart Coffee Beans, Mexican Mountain Water Decaf, 1kg, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBMWDBE1KG-FBM",
+      "HBMWDBE1KG"
+    ],
+    "listing_status": [
+      "Active",
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DJHFJ935",
+    "title": "TrueStart Coffee Beans, Mexican Mountain Water Decaf, 1kg, 6 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBMWDBE1KGCASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CRWK5TRY",
+    "title": "TrueStart Coffee Beans, Super Blend Strong, 1kg, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBSBBE1KG",
+      "HBSBBE1KG-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DJHGXQPR",
+    "title": "TrueStart Coffee Beans, Super Blend Strong, 1kg, 6 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBSBBE1KGCASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CVQPZVFV",
+    "title": "TrueStart Coffee Beans, Super Blend Strong, 200g, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBSBBE200",
+      "HBSBBE200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJBK6FT",
+    "title": "TrueStart Strong Super Blend Coffee Beans for Bean-to-Cup Machines, 6x200g",
+    "category": "Beans",
+    "skus": [
+      "HBSBBE200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CRVYB2Y4",
+    "title": "TrueStart Ground Coffee, Super Blend Strong, 1kg, 1 Pack",
+    "category": "Ground",
+    "skus": [
+      "HBSBGR1KG",
+      "HBSBGR1KG-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0CVQPDLK2",
+    "title": "TrueStart Ground Coffee, Super Blend Strong, 200g, 1 Pack",
+    "category": "Ground",
+    "skus": [
+      "HBSBGR200",
+      "HBSBGR200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJJJP7K",
+    "title": "TrueStart Strong Super Blend Ground Coffee for Cafetiere & Moka Pot, 6x200g",
+    "category": "Ground",
+    "skus": [
+      "HBSBGR200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09S413HLQ",
+    "title": "TrueStart Coffee Beans, Swiss Water Decaf, 200g, 1 Pack",
+    "category": "Beans",
+    "skus": [
+      "HBSWDBE200",
+      "HBSWDBE200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJFDHXS",
+    "title": "TrueStart Swiss Water Decaf Coffee Beans for Bean-to-Cup Machines, 6x200g",
+    "category": "Beans",
+    "skus": [
+      "HBSWDBE200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09S3V67CH",
+    "title": "TrueStart Ground Coffee, Swiss Water Decaf, 200g, 1 Pack",
+    "category": "Ground",
+    "skus": [
+      "HBSWDGR200",
+      "HBSWDGR200-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HMJHH484",
+    "title": "TrueStart Swiss Water Decaf Ground Coffee for Cafetiere & Moka Pot, 6x200g",
+    "category": "Ground",
+    "skus": [
+      "HBSWDGR200CASE6-FBM"
+    ],
+    "listing_status": [
+      "Active"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B086WCCNZW",
+    "title": "TrueStart Cold Brew Coffee Cans, Original Black, 12 x 250ml",
+    "category": "Other / Unmapped",
+    "skus": [
+      "CBOB250CAN12"
+    ],
+    "listing_status": [
+      "Inactive"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0G752LFM2",
+    "title": "TrueStart Cafetiere & Coffee Set, 1L Blue Cafetiere, 2x Ground Coffee",
+    "category": "Other / Unmapped",
+    "skus": [
+      "GPGRCACOSTCOBLUE"
+    ],
+    "listing_status": [
+      "Inactive"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0G7RZ9MS8",
+    "title": "TRUESTART Cafetiere & Coffee Set, 1L Grey Cafetiere, 2x Ground Coffee",
+    "category": "Other / Unmapped",
+    "skus": [
+      "GPGRCACOSTCOGREY"
+    ],
+    "listing_status": [
+      "Inactive"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0D827M8J1",
+    "title": "TrueStart Instant Coffee, Smooth Original, 380g Jar, Makes 212 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN380JAR"
+    ],
+    "listing_status": [
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0F9LJDGRY",
+    "title": "TrueStart Instant Coffee, Super Blend Strong, 380g Jar, Makes 212 Cups",
+    "category": "Instant",
+    "skus": [
+      "HBIN380SJAR"
+    ],
+    "listing_status": [
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DDLLKB8Z",
+    "title": "TrueStart Coffee Beans, Signature Roast, Arabica & Robusta, 1kg",
+    "category": "Beans",
+    "skus": [
+      "HBSRBE1KG"
+    ],
+    "listing_status": [
+      "Inactive"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B005D75RS0",
+    "title": "Milfresh Gold Superior Granulated Skimmed Milk 500g (Pack of 10) The Convenient Alternative to Fresh Milk",
+    "category": "Other / Unmapped",
+    "skus": [
+      "MILGOLD"
+    ],
+    "listing_status": [
+      "Inactive"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0FK5QQG7T",
+    "title": "TrueStart Coffee Ultimate Bundle, Mycotoxin-Free, 100% Arabica",
+    "category": "Other / Unmapped",
+    "skus": [
+      "BUNDLE-PARENT"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B09S427VP4",
+    "title": "TrueStart Coffee Bags, Quick Steep, Individually Wrapped",
+    "category": "Coffee Bags",
+    "skus": [
+      "CoffeeBags"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08FJDL4TL",
+    "title": "TrueStart Coffee Beans, 100% Arabica, Medium Roast, Single Origin",
+    "category": "Beans",
+    "skus": [
+      "CoffeeBeans"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0G75ZZ1GR",
+    "title": "TrueStart Cafetiere & Coffee Set, 1L Cafetiere, 2x Ground Coffee",
+    "category": "Other / Unmapped",
+    "skus": [
+      "GPGRCACOSTCO"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": true,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08FJGGPW1",
+    "title": "TrueStart Ground Coffee, 100% Arabica, Medium Roast, Specialty Grade",
+    "category": "Ground",
+    "skus": [
+      "GroundCoffee"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0H7F3J7LT",
+    "title": "TrueStart Instant Coffee Sticks – Barista Grade Freeze Dried Coffee, 100% Arabica, Mycotoxin-Free",
+    "category": "Instant",
+    "skus": [
+      "HBINSACH-STICKS-PARENT"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DJDHSZHK",
+    "title": "TrueStart Instant Coffee, Smooth Medium Roast, 500g Tin",
+    "category": "Instant",
+    "skus": [
+      "Instant--500g"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B08FJDVGJH",
+    "title": "TrueStart Instant Coffee, Smooth Medium Roast, Barista Grade",
+    "category": "Instant",
+    "skus": [
+      "Instant-100g",
+      "Instant-1pack"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0HPG348SH",
+    "title": "TrueStart Instant Coffee, Barista Grade, 100g Tin, Single Pack",
+    "category": "Instant",
+    "skus": [
+      "Instant-100g-1PAR"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0F74Q11PY",
+    "title": "TrueStart Instant Coffee, Smooth Medium Roast, 100g Tin, 6 Pack",
+    "category": "Instant",
+    "skus": [
+      "Instant-6packs"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0DJ1RT8J5",
+    "title": "TrueStart Instant Coffee, Smooth Medium Roast, 750g Tin",
+    "category": "Instant",
+    "skus": [
+      "Instant750g"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  },
+  {
+    "platform": "amazon",
+    "marketplace": "UK",
+    "account": "seller_central",
+    "asin": "B0GZHFPQS5",
+    "title": "TrueStart Espresso Coffee Concentrate, 100% Arabica Colombian",
+    "category": "Concentrate",
+    "skus": [
+      "SP-QHE7663WKD87O09B"
+    ],
+    "listing_status": [
+      "Incomplete"
+    ],
+    "needs_review": false,
+    "approval_status": "proposed",
+    "source": "GET_MERCHANT_LISTINGS_ALL_DATA 2026-12-14",
+    "valid_from": null,
+    "valid_to": null
+  }
+]
