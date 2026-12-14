@@ -176,7 +176,7 @@ function setup() {
     if (sh.getLastRow() === 0) sh.getRange(1, 1, 1, t[1].length).setValues([t[1]]).setFontWeight('bold');
     sh.setFrozenRows(1);
   });
-  ScriptApp.getProjectTriggers().filter(function (t) { return (t.getHandlerFunction() === 'processNewReports' || t.getHandlerFunction() === 'processVendorReports' || t.getHandlerFunction() === 'syncAdSpend'); }).forEach(ScriptApp.deleteTrigger);
+  ScriptApp.getProjectTriggers().filter(function (t) { return (t.getHandlerFunction() === 'processNewReports' || t.getHandlerFunction() === 'processVendorReports' || t.getHandlerFunction() === 'syncAdSpend'); }).forEach(function (t) { ScriptApp.deleteTrigger(t); });
   // The tool pulls at 03:00 UTC; run an hour later. Set the project timezone to UTC (appsscript.json) so atHour(4) = 04:00 UTC.
   ScriptApp.newTrigger('processNewReports').timeBased().everyDays(1).atHour(4).create();
   ScriptApp.newTrigger('syncAdSpend').timeBased().everyDays(1).atHour(5).create();
