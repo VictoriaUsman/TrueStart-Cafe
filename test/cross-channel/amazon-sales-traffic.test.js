@@ -46,6 +46,13 @@ test('Apps Script parser matches the Node parser on the same report (parity)', (
   assert.throws(() => gs.ccParseReport(report([day('2026-11-01', 100, 1)], [['P', 'C', '1', '90']])), /do not reconcile/);
   assert.throws(() => gs.ccParseReport(report([day('2026-11-01', 50, 1), day('2026-11-01', 50, 1)], [['P', 'C', '1', '100']])), /Duplicate/);
 });
+test('Apps Script: range files keep their daily rows even though the ASIN section spans one extra trailing day', () => {
+  // Real 90-day export: date section ends 12-12 (total 200); ASIN section also covers 12-13 (+50), so it exceeds the daily total.
+  const rep = report([day('2026-12-11', 120, 5, 80), day('2026-12-12', 80, 5, 80)], [['P', 'C', '1', '250']]);
+  const parsed = gs.ccParseReport(rep, { asOf: '2026-12-14' });
+  assert.equal(parsed.days.length, 2);
+  assert.equal(parsed.days[1].orderedSales, 80);
+});
 test('Apps Script merge: newer pulls overwrite settling days, history kept, idempotent, stale pull loses', () => {
   const key = r => r.day;
   const a = gs.ccMerge([], [{ day: '2026-12-01', v: 1 }, { day: '2026-12-02', v: 2 }], key, '2026-12-03T03:00Z');
@@ -68,6 +75,8 @@ test('Vercel archive reader: blanks are missing, duplicates/bad data/currency ar
 
 test('Apps Script only accepts TrueStart UK report names and scans recent run-date folders', () => {
   assert.equal(gs.ccIsReportName('GET_SALES_AND_TRAFFIC_REPORT_2026-12-13_TrueStartCoffee_UK'), true);
+  assert.equal(gs.ccIsReportName('GET_SALES_AND_TRAFFIC_REPORT_2026-09-13_to_2026-12-12_TrueStartCoffee_UK'), true);
+  assert.equal(gs.ccIsReportName('GET_SALES_AND_TRAFFIC_REPORT_2026-09-13_to_2026-12-12_OtherClient_UK'), false);
   assert.equal(gs.ccIsReportName('GET_SALES_AND_TRAFFIC_REPORT_2026-12-13_OtherClient_UK'), false);
   assert.equal(gs.ccIsReportName('GET_SALES_AND_TRAFFIC_REPORT_2026-12-13_TrueStartCoffee_US'), false);
   assert.equal(gs.ccShouldScanDateFolder('2026-12-14', '2026-12-14', 10), true);

@@ -53,7 +53,7 @@ function ccNum_(row, col) {
 }
 
 /** Only TrueStart Coffee UK Sales & Traffic report sheets are accepted (other accounts/markets share the folder tree). */
-function ccIsReportName(name) { return /^GET_SALES_AND_TRAFFIC_REPORT_\d{4}-\d{2}-\d{2}_TrueStartCoffee_UK$/.test(name); }
+function ccIsReportName(name) { return /^GET_SALES_AND_TRAFFIC_REPORT_\d{4}-\d{2}-\d{2}(_to_\d{4}-\d{2}-\d{2})?_TrueStartCoffee_UK$/.test(name); }
 /** Run-date folders (YYYY-MM-DD) within `days` of today are scanned daily; days=null scans all (backfill). */
 function ccShouldScanDateFolder(name, todayIso, days) {
   if (!ccIsoOk_(name)) return false;
@@ -147,7 +147,8 @@ function ccParseReport(rows, opts) {
     return { parentAsin: r.parentAsin, childAsin: r.childAsin, orderedSales: ccNum_(r, 'salesByAsin.orderedProductSales.amount'), unitsOrdered: ccNum_(r, 'salesByAsin.unitsOrdered') };
   });
   var dayTotal = days.reduce(function (a, d) { return a + d.orderedSales; }, 0), asinTotal = asins.reduce(function (a, x) { return a + x.orderedSales; }, 0);
-  if (Math.abs(dayTotal - asinTotal) > 0.02) throw new Error('ASIN rows (' + asinTotal.toFixed(2) + ') do not reconcile to daily total (' + dayTotal.toFixed(2) + ')');
+  // Range files: the ASIN section spans one extra trailing day beyond the date section and its rows are not archived, so only single-day files are reconciled.
+  if (days.length === 1 && Math.abs(dayTotal - asinTotal) > 0.02) throw new Error('ASIN rows (' + asinTotal.toFixed(2) + ') do not reconcile to daily total (' + dayTotal.toFixed(2) + ')');
   return { days: days, asins: asins };
 }
 
