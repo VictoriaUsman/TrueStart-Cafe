@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <title>TrueStart Coffee — Daily Performance</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0; padding: 24px; background: #f6f7f9; color: #1a1a1a;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; }
+    .meta { color: #6b7280; font-size: 13px; }
+    .date-line { color: #374151; margin: 0 0 24px; font-size: 14px; }
+    section { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    section h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; color: #111827; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .tile { border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; background: #fafafa; }
+    .tile .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; }
+    .tile .value { font-size: 20px; font-weight: 600; margin: 4px 0; }
+    .tile .delta { font-size: 12px; color: #6b7280; }
+    .tile .delta.up { color: #059669; }
+    .tile .delta.down { color: #dc2626; }
+    .tile .caveat { font-size: 10px; color: #9ca3af; font-style: italic; margin-top: 4px; }
+    .tile.headline { background: linear-gradient(135deg, #1e3a5f 0%, #2d5582 100%); color: #fff; border: none; }
+    .tile.headline .label, .tile.headline .value, .tile.headline .delta { color: #fff; }
+    .tile.headline .delta { opacity: 0.9; }
+    .breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .breakdown { grid-template-columns: 1fr; } }
+    .breakdown h3 { font-size: 14px; margin: 0 0 12px; color: #374151; }
+    .kv { border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; padding: 10px 14px; }
+    .kv .row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px solid #f3f4f6; }
+    .kv .row:last-child { border-bottom: none; }
+    .kv .k { color: #6b7280; }
+    .kv .v { font-weight: 500; text-align: right; }
+    .kv .v .lm { color: #9ca3af; font-size: 11px; font-weight: 400; margin-left: 6px; }
+    .kv .v .d { font-size: 11px; margin-left: 6px; }
+    .kv .v .d.up { color: #059669; }
+    .kv .v .d.down { color: #dc2626; }
+    .chart-wrap { position: relative; height: 320px; }
+    .chart-wrap.yoy { height: 400px; }
+    .err { background: #fef2f2; border-left: 3px solid #dc2626; padding: 10px 14px; color: #991b1b; font-size: 13px; border-radius: 4px; }
+    footer { color: #9ca3af; font-size: 12px; text-align: center; margin-top: 24px; line-height: 1.6; }
+
+    /* Profitability table */
+    table.pl { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.pl th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; font-weight: 600; padding: 6px 12px; border-bottom: 1px solid #e5e7eb; }
+    table.pl th.num, table.pl td.num { text-align: right; }
+    table.pl td { padding: 9px 12px; border-bottom: 1px solid #f3f4f6; }
+    table.pl tbody tr:last-child td { border-bottom: none; }
+    table.pl td.num { font-weight: 600; font-variant-numeric: tabular-nums; }
+    table.pl td.pct { color: #374151; font-weight: 500; }
+    table.pl tr.head-row td { background: #f8fafc; }
+    table.pl tr.head-row td:first-child { font-weight: 600; color: #111827; }
+    table.pl tr.ebitda-row td { border-top: 2px solid #e5e7eb; }
+    table.pl tr.ebitda-row td:first-child { font-weight: 600; color: #111827; }
+    .pl-note { font-size: 12px; color: #6b7280; font-style: italic; margin-top: 12px; }
+    .pl-note.warn { color: #92400e; font-style: normal; background: #fffbeb; border-left: 3px solid #f59e0b; padding: 8px 12px; border-radius: 4px; margin-top: 10px; }
+
+    /* Date selector form */
+    .selector { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .selector form { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .selector .mode-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .selector label.radio { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 12px; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; background: #fafafa; user-select: none; }
+    .selector label.radio:hover { background: #f3f4f6; }
+    .selector label.radio input { margin: 0; }
+    .selector label.radio.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+    .selector .inputs { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .selector .input-group { display: none; gap: 8px; align-items: center; }
+    .selector .input-group.active { display: flex; }
+    .selector .input-group label { font-size: 13px; color: #374151; }
+    .selector .input-group input { font-size: 13px; padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; }
+    .selector button { padding: 7px 18px; background: #1e3a5f; color: #fff; border: none; border-radius: 6px; font-weight: 500; font-size: 13px; cursor: pointer; }
+    .selector button:hover { background: #2d5582; }
+    .selector .helper { font-size: 12px; color: #6b7280; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>TrueStart Coffee — Daily Performance</h1>
+      <span class="meta">Updated <?= v.generatedAt ?></span>
+    </header>
+
+    <!-- Date selector -->
+    <div class="selector">
+      <form method="get" action="<?= params.webAppUrl ?>" target="_top">
+        <div class="mode-group">
+          <label class="radio<?= params.mode === 'mtd' ? ' active' : '' ?>">
+            <input type="radio" name="mode" value="mtd" <?= params.mode === 'mtd' ? 'checked' : '' ?>>
+            MTD
+          </label>
+          <label class="radio<?= params.mode === 'ytd' ? ' active' : '' ?>">
+            <input type="radio" name="mode" value="ytd" <?= params.mode === 'ytd' ? 'checked' : '' ?>>
+            YTD
+          </label>
+          <label class="radio<?= params.mode === 'range' ? ' active' : '' ?>">
+            <input type="radio" name="mode" value="range" <?= params.mode === 'range' ? 'checked' : '' ?>>
+            Date range
+          </label>
+          <label class="radio<?= params.mode === 'month' ? ' active' : '' ?>">
+            <input type="radio" name="mode" value="month" <?= params.mode === 'month' ? 'checked' : '' ?>>
+            Month
+          </label>
+        </div>
+
+        <div class="inputs">
+          <div class="input-group<?= params.mode === 'range' ? ' active' : '' ?>" data-for="range">
+            <label>From:</label>
+            <input type="date" name="start" value="<?= params.rangeStartIso ?>">
+            <label>To:</label>
+            <input type="date" name="end" value="<?= params.rangeEndIso ?>">
+          </div>
+          <div class="input-group<?= params.mode === 'month' ? ' active' : '' ?>" data-for="month">
+            <label>Month:</label>
+            <input type="month" name="month" value="<?= params.monthIso ?>">
+          </div>
+          <button type="submit">Apply</button>
+        </div>
+      </form>
+      <div class="helper">Latest available data: <?= v.latestDataDateStr ?></div>
+    </div>
+
+    <p class="date-line">
+      <? if (v.headlineTitle) { ?>
+        <strong><?= v.headlineTitle ?></strong>
+        <? if (v.headlineSubtitle) { ?> · <?= v.headlineSubtitle ?><? } ?>
+      <? } else { ?>
+        Reporting through <strong><?= v.reportingDate ?></strong>
+      <? } ?>
+      <? if (v.daysInMonth > 0 && !v.spec.isRange && !v.spec.isYtd) { ?>
+        · Day <?= v.daysElapsed ?> of <?= v.daysInMonth ?>
+        <? if (!v.spec.isPastMonth) { ?> · <?= v.daysRemaining ?> days remaining<? } ?>
+      <? } ?>
+    </p>
+
+    <!-- Combined headline -->
+    <section>
+      <h2>Combined (SC + VC)</h2>
+      <? if (v.combined.error) { ?>
+        <div class="err"><?= v.combined.error ?></div>
+      <? } else { ?>
+      <div class="grid">
+        <? for (var i = 0; i < v.combined.rows.length; i++) { var r = v.combined.rows[i]; var headlineCls = (i === 0 ? ' headline' : ''); var deltaCls = (r.cls == null ? '' : (r.cls >= 0 ? ' up' : ' down')); ?>
+          <div class="tile<?= headlineCls ?>">
+            <div class="label"><?= r.k ?></div>
+            <div class="value"><?= r.curr ?></div>
+            <div class="delta<?= deltaCls ?>">vs <?= r.lm ?> <?= v.combined.priorLabel ?> (<?= r.delta ?>)</div>
+            <? if (r.caveat) { ?><div class="caveat"><?= r.caveat ?></div><? } ?>
+          </div>
+        <? } ?>
+        <!-- Forecast tiles -->
+        <? if (v.forecastTiles.error) { ?>
+          <div class="tile"><div class="label">Forecast</div><div class="value">—</div><div class="delta"><?= v.forecastTiles.error ?></div></div>
+        <? } else if (v.forecastTiles.mtd) { var t = v.forecastTiles.mtd; var tcls = (t.cls == null ? '' : (t.cls >= 0 ? ' up' : ' down')); ?>
+          <div class="tile">
+            <div class="label"><?= t.k ?></div>
+            <div class="value"><?= t.curr ?></div>
+            <div class="delta<?= tcls ?>">vs forecast <?= t.forecast ?> (<?= t.delta ?>)</div>
+            <? if (t.caveat) { ?><div class="caveat"><?= t.caveat ?></div><? } ?>
+          </div>
+        <? } ?>
+        <? if (v.forecastTiles.ytd) { var y = v.forecastTiles.ytd; var ycls = (y.cls == null ? '' : (y.cls >= 0 ? ' up' : ' down')); ?>
+          <div class="tile">
+            <div class="label"><?= y.k ?></div>
+            <div class="value"><?= y.curr ?></div>
+            <div class="delta<?= ycls ?>">vs forecast <?= y.forecast ?> (<?= y.delta ?>)</div>
+            <? if (y.caveat) { ?><div class="caveat"><?= y.caveat ?></div><? } ?>
+          </div>
+        <? } ?>
+        <!-- STV tiles -->
+        <? if (v.stvTiles.error) { ?>
+          <div class="tile"><div class="label">STV</div><div class="value">—</div><div class="delta"><?= v.stvTiles.error ?></div></div>
+        <? } else { var sp = v.stvTiles.spend; ?>
+          <div class="tile">
+            <div class="label"><?= sp.k ?></div>
+            <div class="value"><?= sp.curr ?></div>
+            <div class="delta">of <?= sp.target ?> <?= sp.targetLabel ?> (<?= sp.pctOfTarget ?>)</div>
+            <? if (sp.caveat) { ?><div class="caveat"><?= sp.caveat ?></div><? } ?>
+          </div>
+        <? var sa = v.stvTiles.sales; ?>
+          <div class="tile">
+            <div class="label"><?= sa.k ?></div>
+            <div class="value"><?= sa.curr ?></div>
+            <div class="delta">of <?= sa.target ?> <?= sa.targetLabel ?> (<?= sa.pctOfTarget ?>)</div>
+            <? if (sa.caveat) { ?><div class="caveat"><?= sa.caveat ?></div><? } ?>
+          </div>
+        <? } ?>
+      </div>
+      <? } ?>
+    </section>
+
+    <!-- Profitability (monthly P&L — whole-month basis) -->
+    <section>
+      <h2>Profitability (SC + VC combined)</h2>
+      <? if (v.profitability.error) { ?>
+        <div class="err">Profit data unavailable: <?= v.profitability.error ?></div>
+      <? } else if (v.profitability.empty) { ?>
+        <div class="pl-note warn"><?= v.profitability.missingNote ?></div>
+      <? } else { ?>
+        <table class="pl">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="num">Amount</th>
+              <th class="num">% of Gross Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <? for (var i = 0; i < v.profitability.rows.length; i++) { var r = v.profitability.rows[i];
+                 var rowCls = (i === 0 ? ' class="head-row"' : (r.k === 'EBITDA / SDE' ? ' class="ebitda-row"' : '')); ?>
+              <tr<?= rowCls ?>>
+                <td><?= r.k ?></td>
+                <td class="num"><?= r.amount ?></td>
+                <td class="num pct"><?= r.pct ?></td>
+              </tr>
+            <? } ?>
+          </tbody>
+        </table>
+        <div class="pl-note"><?= v.profitability.note ?></div>
+        <? if (v.profitability.missingNote) { ?>
+          <div class="pl-note warn"><?= v.profitability.missingNote ?></div>
+        <? } ?>
+      <? } ?>
+    </section>
+
+    <!-- SC + VC breakdown -->
+    <section>
+      <h2>Channel Breakdown</h2>
+      <div class="breakdown">
+        <div>
+          <h3>Seller Central (SC)</h3>
+          <? if (v.sc.error) { ?>
+            <div class="err"><?= v.sc.error ?></div>
+          <? } else { ?>
+            <div class="kv">
+              <? for (var i = 0; i < v.sc.rows.length; i++) { var r = v.sc.rows[i]; var deltaCls = (r.cls == null ? '' : (r.cls >= 0 ? ' up' : ' down')); ?>
+                <div class="row">
+                  <span class="k"><?= r.k ?></span>
+                  <span class="v"><?= r.curr ?><span class="lm">(<?= v.sc.priorLabel ?> <?= r.lm ?>)</span><span class="d<?= deltaCls ?>"><?= r.delta ?></span></span>
+                </div>
+              <? } ?>
+            </div>
+          <? } ?>
+        </div>
+        <div>
+          <h3>Vendor Central (VC)</h3>
+          <? if (v.vc.error) { ?>
+            <div class="err"><?= v.vc.error ?></div>
+          <? } else { ?>
+            <div class="kv">
+              <? for (var i = 0; i < v.vc.rows.length; i++) { var r = v.vc.rows[i]; var deltaCls = (r.cls == null ? '' : (r.cls >= 0 ? ' up' : ' down')); ?>
+                <div class="row">
+                  <span class="k"><?= r.k ?></span>
+                  <span class="v"><?= r.curr ?><span class="lm">(<?= v.vc.priorLabel ?> <?= r.lm ?>)</span><span class="d<?= deltaCls ?>"><?= r.delta ?></span></span>
+                </div>
+              <? } ?>
+            </div>
+          <? } ?>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section>
+      <h2>
+        <? if (v.chart.isWeekly) { ?>
+          Weekly Total Sales — SC · VC · Combined
+        <? } else if (v.spec.isRange) { ?>
+          Daily Total Sales (range) — SC · VC · Combined
+        <? } else { ?>
+          7-Day Total Sales — SC · VC · Combined
+        <? } ?>
+      </h2>
+      <div class="chart-wrap">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Cumulative YoY (Combined only) -->
+    <section>
+      <h2>Total Sales — Cumulative YoY (Combined)</h2>
+      <div class="chart-wrap yoy">
+        <canvas id="yoyChart"></canvas>
+      </div>
+      <p class="pl-note">
+        Daily total sales, <?= v.yoy.currYear ?> vs <?= v.yoy.priorYear ?> (left axis, £).
+        Green line = cumulative YoY % difference (right axis) = cumulative <?= v.yoy.currYear ?> ÷ cumulative <?= v.yoy.priorYear ?> − 1,
+        drawn through the latest data day. Combined SC + VC. Full year, independent of the selected view above.
+      </p>
+    </section>
+
+    <footer>
+      Cached up to 10 min · Refresh page to re-pull from cache<br>
+      Sales source: MTD Performance — TrueStart Coffee UK · TS Coffee UK VC · TS Coffee Combined<br>
+      Profitability source: Finance Sheet — P&L - Breakdown (monthly, whole-month basis)<br>
+      EOM projection: MTD + (avg of last 7 days × remaining days)
+    </footer>
+  </div>
+
+  <script>
+    // Mode selector: show/hide input groups when mode radio changes
+    document.querySelectorAll('input[name="mode"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const mode = radio.value;
+        document.querySelectorAll('.input-group').forEach(g => {
+          g.classList.toggle('active', g.dataset.for === mode);
+        });
+        document.querySelectorAll('.mode-group label.radio').forEach(l => {
+          l.classList.toggle('active', l.querySelector('input').value === mode);
+        });
+      });
+    });
+
+    // Form submission: if webAppUrl wasn't available server-side, intercept submit and
+    // navigate window.top to the constructed URL. Either way, we land on the right URL.
+    (function() {
+      const form = document.querySelector('.selector form');
+      if (!form) return;
+      const hasAction = form.getAttribute('action') && form.getAttribute('action').length > 0;
+      form.addEventListener('submit', function(e) {
+        // First, disable inputs not in the selected mode (so URL stays clean)
+        const modeInput = form.querySelector('input[name="mode"]:checked');
+        const mode = modeInput ? modeInput.value : 'mtd';
+        ['start', 'end', 'month'].forEach(function(name) {
+          const input = form.querySelector('input[name="' + name + '"]');
+          if (!input) return;
+          const inGroup = input.closest('.input-group');
+          if (inGroup && inGroup.dataset.for !== mode) {
+            input.disabled = true;
+          }
+        });
+
+        if (!hasAction) {
+          // No server-provided URL — manually build query string and navigate top window
+          e.preventDefault();
+          const params = new URLSearchParams();
+          params.set('mode', mode);
+          if (mode === 'range') {
+            const s = form.querySelector('input[name="start"]');
+            const en = form.querySelector('input[name="end"]');
+            if (s && s.value) params.set('start', s.value);
+            if (en && en.value) params.set('end', en.value);
+          } else if (mode === 'month') {
+            const m = form.querySelector('input[name="month"]');
+            if (m && m.value) params.set('month', m.value);
+          }
+          // mode === 'mtd' and mode === 'ytd' need no extra params.
+          // Navigate top window. Use parent URL with new query string.
+          try {
+            const topUrl = window.top.location.href.split('?')[0];
+            window.top.location.href = topUrl + '?' + params.toString();
+          } catch (err) {
+            // Cross-origin frame access blocked — submit normally and let it fail visibly
+            console.error('Could not access top window:', err);
+          }
+        }
+        // Otherwise let the form submit normally to the action URL with target=_top
+      });
+    })();
+
+    const chartData = <?!= JSON.stringify(v.chart) ?>;
+
+    new Chart(document.getElementById('trendChart'), {
+      type: 'line',
+      data: {
+        labels: chartData.labels,
+        datasets: [
+          {
+            label: 'Combined',
+            data: chartData.combinedTotalSales,
+            borderColor: '#1e3a5f',
+            backgroundColor: 'rgba(30,58,95,0.10)',
+            borderWidth: 2.5,
+            tension: 0.3,
+            fill: true,
+            pointRadius: 3,
+          },
+          {
+            label: 'SC',
+            data: chartData.scTotalSales,
+            borderColor: '#059669',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            tension: 0.3,
+            pointRadius: 2,
+          },
+          {
+            label: 'VC',
+            data: chartData.vcTotalSales,
+            borderColor: '#d97706',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            tension: 0.3,
+            pointRadius: 2,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                if (ctx.parsed.y == null) return ctx.dataset.label + ': —';
+                return ctx.dataset.label + ': £' + Math.round(ctx.parsed.y).toLocaleString();
+              },
+            },
+          },
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { callback: v => '£' + v.toLocaleString() },
+          },
+        },
+      },
+    });
+
+    // ---- Total Sales — Cumulative YoY (Combined) ----
+    const yoy = <?!= JSON.stringify(v.yoy) ?>;
+
+    // Inline plugin: periodic % callouts along the cumulative line (like the ops tool).
+    const yoyCalloutLabels = {
+      id: 'yoyCalloutLabels',
+      afterDatasetsDraw(chart) {
+        const dsIndex = chart.data.datasets.findIndex(d => d.yAxisID === 'yPct');
+        if (dsIndex < 0) return;
+        const meta = chart.getDatasetMeta(dsIndex);
+        const data = chart.data.datasets[dsIndex].data;
+        // last populated index
+        let lastIdx = -1;
+        for (let i = 0; i < data.length; i++) if (data[i] != null) lastIdx = i;
+        if (lastIdx < 0) return;
+        const step = Math.max(7, Math.round((lastIdx + 1) / 13));
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.font = '10px -apple-system, Segoe UI, Roboto, sans-serif';
+        ctx.fillStyle = '#2f7d43';
+        ctx.textAlign = 'center';
+        for (let i = 0; i <= lastIdx; i++) {
+          if (data[i] == null) continue;
+          if (i % step !== 0 && i !== lastIdx) continue;
+          const pt = meta.data[i];
+          if (!pt) continue;
+          ctx.fillText((data[i] * 100).toFixed(2) + '%', pt.x, pt.y - 6);
+        }
+        ctx.restore();
+      },
+    };
+
+    new Chart(document.getElementById('yoyChart'), {
+      type: 'line',
+      data: {
+        labels: yoy.dayLabels,
+        datasets: [
+          {
+            label: String(yoy.currYear),
+            data: yoy.currDaily,
+            yAxisID: 'y',
+            order: 1,
+            borderColor: '#e07a5f',
+            backgroundColor: 'rgba(224,122,95,0.28)',
+            borderWidth: 1.5,
+            tension: 0.2,
+            pointRadius: 0,
+            fill: 'origin',
+            spanGaps: false,
+          },
+          {
+            label: String(yoy.priorYear),
+            data: yoy.priorDaily,
+            yAxisID: 'y',
+            order: 0,
+            borderColor: '#8ea2c6',
+            backgroundColor: 'rgba(142,162,198,0.32)',
+            borderWidth: 1.5,
+            tension: 0.2,
+            pointRadius: 0,
+            fill: 'origin',
+            spanGaps: false,
+          },
+          {
+            label: yoy.currYear + ' Cumulative YoY %',
+            data: yoy.cumPctDiff,
+            yAxisID: 'yPct',
+            order: 2,
+            borderColor: '#3f7d43',
+            backgroundColor: 'rgba(63,125,67,0.10)',
+            borderWidth: 2.5,
+            tension: 0.2,
+            pointRadius: 0,
+            fill: 'end',
+            spanGaps: false,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                if (ctx.parsed.y == null) return ctx.dataset.label + ': —';
+                if (ctx.dataset.yAxisID === 'yPct') {
+                  return ctx.dataset.label + ': ' + (ctx.parsed.y * 100).toFixed(2) + '%';
+                }
+                return ctx.dataset.label + ': £' + Math.round(ctx.parsed.y).toLocaleString();
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: { autoSkip: true, maxTicksLimit: 13, maxRotation: 0, minRotation: 0 },
+            grid: { display: false },
+          },
+          y: {
+            position: 'left',
+            beginAtZero: true,
+            title: { display: true, text: 'Daily sales (£)' },
+            ticks: { callback: v => '£' + v.toLocaleString() },
+          },
+          yPct: {
+            position: 'right',
+            title: { display: true, text: 'Cumulative YoY %' },
+            grid: { drawOnChartArea: false },
+            ticks: { callback: v => (v * 100).toFixed(0) + '%' },
+          },
+        },
+      },
+      plugins: [yoyCalloutLabels],
+    });
+  </script>
+</body>
+</html>
