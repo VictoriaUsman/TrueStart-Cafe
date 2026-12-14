@@ -291,29 +291,34 @@ function ccProcessVc_(days) {
 /** Daily: re-pull the last SPEND_REFRESH_DAYS days (conversions/spend settle) and upsert; older archived days are untouched.
  *  Needs Script Property WINDSOR_API_KEY. Backfill once with syncAdSpendBackfill() (as far back as Windsor returns). */
 function syncAdSpend() { ccSyncSpend_(CC.SPEND_REFRESH_DAYS); }
-function syncAdSpendBackfill() { ccSyncSpend_(400); }
+/** ~3 years, fetched in 120-day windows so one slow or failed window cannot lose the rest. Safe to re-run. */
+function syncAdSpendBackfill() { ccSyncSpend_(1100); }
 function ccSyncSpend_(days) {
   var lock = LockService.getScriptLock(); lock.waitLock(30000);
   try {
     var key = PropertiesService.getScriptProperties().getProperty('WINDSOR_API_KEY');
     if (!key) throw new Error('Set the WINDSOR_API_KEY script property');
-    var today = Utilities.formatDate(new Date(), CC.TZ, 'yyyy-MM-dd'), to = ccAddDays_(today, -1), from = ccAddDays_(today, -days);
+    var today = Utilities.formatDate(new Date(), CC.TZ, 'yyyy-MM-dd'), end = ccAddDays_(today, -1), start = ccAddDays_(today, -days);
     var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(CC.SPEND_TAB), pulledAt = new Date().toISOString(), log = ss.getSheetByName(CC.LOG_TAB);
-    var existing = ccReadTab_(sh, CC.SPEND_HEADER), merged = existing;
+    var merged = ccReadTab_(sh, CC.SPEND_HEADER), WINDOW = 120;
     Object.keys(CC.SPEND_ACCOUNTS).forEach(function (platform) {
-      var cfg = CC.SPEND_ACCOUNTS[platform], result = 'ok';
-      try {
-        var url = 'https://connectors.windsor.ai/' + cfg.connector + '?' + ['api_key=' + encodeURIComponent(key), 'fields=' + ['campaign', 'campaign_id', 'date', 'currency', cfg.spendField, 'account_id'].join(','), 'account_id=' + encodeURIComponent(cfg.accountId), 'date_from=' + from, 'date_to=' + to].join('&');
-        var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-        if (resp.getResponseCode() !== 200) throw new Error('Windsor HTTP ' + resp.getResponseCode());
-        var json = JSON.parse(resp.getContentText());
-        if (json.error) throw new Error('Windsor error: ' + json.error);
-        var parsed = ccParseAdSpend(json.data, platform);
-        var fresh = {}; parsed.forEach(function (r) { fresh[r.day] = true; });
-        // Replace whole platform-days that were re-pulled (so a campaign that dropped to nothing is not left stale); keep the rest.
-        merged = merged.filter(function (r) { return !(r.platform === platform && fresh[r.day]); }).concat(parsed.map(function (r) { r.pulledAt = pulledAt; return r; }));
-      } catch (e) { result = 'error: ' + e.message; }
-      log.appendRow([new Date().toISOString(), 'windsor:' + platform, 'AdSpend ' + from + '..' + to, result]);
+      var cfg = CC.SPEND_ACCOUNTS[platform];
+      for (var from = start; from <= end; from = ccAddDays_(from, WINDOW)) {
+        var to = ccAddDays_(from, WINDOW - 1); if (to > end) to = end;
+        var result = 'ok';
+        try {
+          var url = 'https://connectors.windsor.ai/' + cfg.connector + '?' + ['api_key=' + encodeURIComponent(key), 'fields=' + ['campaign', 'campaign_id', 'date', 'currency', cfg.spendField, 'account_id'].join(','), 'account_id=' + encodeURIComponent(cfg.accountId), 'date_from=' + from, 'date_to=' + to].join('&');
+          var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+          if (resp.getResponseCode() !== 200) throw new Error('Windsor HTTP ' + resp.getResponseCode());
+          var json = JSON.parse(resp.getContentText());
+          if (json.error) throw new Error('Windsor error: ' + json.error);
+          var parsed = ccParseAdSpend(json.data, platform), fresh = {};
+          parsed.forEach(function (r) { fresh[r.day] = true; });
+          // Replace whole platform-days re-pulled in this window; keep everything else. A failed window changes nothing.
+          merged = merged.filter(function (r) { return !(r.platform === platform && fresh[r.day]); }).concat(parsed.map(function (r) { r.pulledAt = pulledAt; return r; }));
+        } catch (e) { result = 'error: ' + e.message; }
+        log.appendRow([new Date().toISOString(), 'windsor:' + platform, 'AdSpend ' + from + '..' + to, result]);
+      }
     });
     merged.sort(function (a, b) { var x = a.day + a.platform + a.campaignId + a.campaign, y = b.day + b.platform + b.campaignId + b.campaign; return x < y ? -1 : x > y ? 1 : 0; });
     ccWriteTab_(sh, CC.SPEND_HEADER, merged);
