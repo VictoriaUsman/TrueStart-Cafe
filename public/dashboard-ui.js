@@ -34,6 +34,7 @@
     overview: '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',
     insights: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     packprod: '<path d="M4 5h16v16H4zM8 5V3h8v2M9 10h6"/>',
+    'creative-dashboard': '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 14v-3m4 3V8m4 6v-5M8 21h8"/>',
     creatives: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   };
   nav.querySelectorAll('.tab').forEach(button => button.insertAdjacentHTML('afterbegin', '<svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + icons[button.dataset.tab] + '</svg>'));
