@@ -21,6 +21,7 @@
     "api/sync-cohorts.js": { "maxDuration": 60 },
     "api/amazon.js": { "maxDuration": 60, "includeFiles": "apps-script/**" },
     "api/bof-range.js": { "maxDuration": 60 },
+    "api/creative-dashboard.js": { "maxDuration": 60 },
     "api/sync-proven.js": { "maxDuration": 60 },
     "api/sync-windsor.js": { "maxDuration": 60 },
     "api/sync-shopify.js": { "maxDuration": 60 },

@@ -15,9 +15,9 @@ const handlers = new Map([
   ['/', '../api/dashboard'], ['/api/dashboard', '../api/dashboard'],
   ['/api/shopify-categories', '../api/shopify-categories'], ['/api/cross-channel', '../api/cross-channel'],
   ['/api/meta-littledata', '../api/meta-littledata'],
-  ['/api/bof-range', '../api/bof-range'], ['/api/amazon', '../api/amazon'],
+  ['/api/bof-range', '../api/bof-range'], ['/api/creative-dashboard', '../api/creative-dashboard'], ['/api/amazon', '../api/amazon'],
 ]);
-const assets = new Map(['meta-littledata.js', 'amazon.js', 'amazon-charts.js', 'amazon-category.html', 'shopify-categories.js', 'cross-channel.js', 'dashboard.css', 'dashboard-ui.js', 'line-chart.js', 'truestart-logo.png', 'header-bg.jpg'].map(name => ['/' + name, path.join(workspace, 'public', name)]));
+const assets = new Map(['meta-littledata.js', 'amazon.js', 'amazon-charts.js', 'amazon-category.html', 'shopify-categories.js', 'cross-channel.js', 'creative-dashboard.js', 'dashboard.css', 'dashboard-ui.js', 'line-chart.js', 'truestart-logo.png', 'header-bg.jpg'].map(name => ['/' + name, path.join(workspace, 'public', name)]));
 const server = http.createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
