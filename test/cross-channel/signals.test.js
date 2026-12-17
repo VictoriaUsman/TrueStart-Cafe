@@ -42,11 +42,15 @@ test('Shopify signals: themes and discounts map to dated events', async () => {
     { id: 'g/1', name: 'Dawn', role: 'MAIN', createdAt: '2026-10-01T09:00:00Z', updatedAt: '2026-11-20T10:00:00Z' },
     { id: 'g/2', name: 'Old', role: 'DEMO', createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-02T00:00:00Z' }] } } }));
   assert.deepEqual(t.events.map(e => [e.type, e.start_at]), [['site_change', '2026-10-01'], ['site_change', '2026-11-20']]);
-  const d = await fetchDiscountEvents(env, reply({ data: { discountNodes: { nodes: [
-    { id: 'g/9', discount: { title: 'BF2026', startsAt: '2026-11-27T00:00:00Z', endsAt: '2026-12-01T00:00:00Z', status: 'ACTIVE' } },
-    { id: 'g/10', discount: { title: 'Future', startsAt: '2027-01-01T00:00:00Z', endsAt: null, status: 'SCHEDULED' } },
-    { id: 'g/11', discount: {} }] } } }));
-  assert.deepEqual(d.events.map(e => [e.title, e.status, e.end_at]), [['Discount: BF2026', 'completed', '2026-12-01'], ['Discount: Future', 'planned', '2027-01-01']]);
+  const node = (id, discount) => ({ id, discount });
+  const d = await fetchDiscountEvents(env, reply({ data: { discountNodes: { pageInfo: { hasNextPage: false }, nodes: [
+    node('g/9', { title: 'BF40', startsAt: '2026-11-23T00:00:00Z', endsAt: '2026-11-30T00:00:00Z', status: 'EXPIRED', asyncUsageCount: 123 }),
+    node('g/10', { title: 'Free Flask with Starter Pack', startsAt: '2027-01-01T00:00:00Z', endsAt: null, status: 'SCHEDULED' }),
+    node('g/11', { title: 'Sarah20', startsAt: '2026-12-07T00:00:00Z', endsAt: null, status: 'ACTIVE', asyncUsageCount: 1 }),
+    node('g/12', { title: 'TESTBF40TEST', startsAt: '2026-11-20T00:00:00Z', endsAt: null, status: 'EXPIRED', asyncUsageCount: 500 }),
+    node('g/13', { title: 'BF40TEST', startsAt: '2026-11-19T00:00:00Z', endsAt: null, status: 'EXPIRED' }),
+    node('g/14', {})] } } }));
+  assert.deepEqual(d.events.map(e => [e.title, e.status, e.end_at]), [['Discount: BF40 (123 uses)', 'completed', '2026-11-30'], ['Discount: Free Flask with Starter Pack', 'planned', '2027-01-01']]);
 });
 
 test('report merges manual, Shopify and derived signals inside the range and shows scope gaps in sources', async () => {
