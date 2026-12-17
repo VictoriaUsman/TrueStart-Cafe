@@ -5,7 +5,7 @@
   const gbp = v => (v === null || v === undefined ? '—' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 }).format(v));
   const LABELS = { meta: 'Meta spend', google: 'Google spend', shopify: 'Shopify net sales', amazonScOrdered: 'Amazon SC ordered sales', amazonVcShipped: 'Amazon VC shipped revenue' };
   const COLORS = { meta: '#257de0', google: '#e26924', shopify: '#00866b', amazonScOrdered: '#7854b8', amazonVcShipped: '#d6457f' };
-  const SIGNALS = { promo: ['Promo', '#b57a00'], price_gap: ['Price gap', '#c0392b'], subscription_offer: ['Subscription offer', '#16a085'], spend_push: ['Spend push', '#257de0'], stockout: ['Stock-out', '#7f8c8d'], site_change: ['Site change', '#8e44ad'], launch: ['Launch', '#d6457f'], branded_search: ['Branded search', '#2c3e50'] };
+  const SIGNALS = { promo: ['Promo', '#b57a00'], price_gap: ['Price gap', '#c0392b'], price_change: ['Price change', '#e67e22'], subscription_offer: ['Subscription offer', '#16a085'], spend_push: ['Spend push', '#257de0'], stockout: ['Stock-out', '#7f8c8d'], site_change: ['Site change', '#8e44ad'], launch: ['Launch', '#d6457f'], branded_search: ['Branded search', '#2c3e50'] };
   const SIDE = { shopify: 'Shopify', amazon: 'Amazon', both: 'Both' };
   const hidden = new Set();
   const STATUS = { ok: 'Complete', partial: 'Partial', unavailable: 'Unavailable', error: 'Error' };

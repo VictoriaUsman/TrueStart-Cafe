@@ -7,6 +7,7 @@
     { "path": "/api/sync-proven", "schedule": "50 6 * * *" },
     { "path": "/api/sync-windsor", "schedule": "0 6 * * *" },
     { "path": "/api/sync-shopify", "schedule": "10 6 * * *" },
+    { "path": "/api/sync-snapshot", "schedule": "5 6 * * *" },
     { "path": "/api/sync-creatives?chunk=0", "schedule": "20 6 * * *" },
     { "path": "/api/sync-creatives?chunk=1", "schedule": "25 6 * * *" },
     { "path": "/api/sync-creatives?chunk=2", "schedule": "30 6 * * *" },
@@ -25,6 +26,7 @@
     "api/sync-proven.js": { "maxDuration": 60 },
     "api/sync-windsor.js": { "maxDuration": 60 },
     "api/sync-shopify.js": { "maxDuration": 60 },
+    "api/sync-snapshot.js": { "maxDuration": 60 },
     "api/sync-creatives.js": { "maxDuration": 60 }
   }
 }
