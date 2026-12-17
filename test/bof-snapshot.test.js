@@ -23,6 +23,8 @@ const env = {
 const INFO = JSON.stringify({
   dateFrom: '2026-09-15', dateTo: '2026-09-21',
   timeZone: 'Europe/London', asOf: '2026-09-22T06:50:00.000Z',
+  eligibilityBasis: 'current-effective-active-v1', statusFetchedAt: '2026-09-22T06:50:00.000Z',
+  sourceAdCount: 1, activeAdCount: 1, inactiveAdCount: 0, statusCoverageComplete: true,
 });
 
 // sheetBody may be a plain response body (used for every non-oauth request, as
@@ -103,4 +105,42 @@ test('an existing Proven7Day sheet narrower than 7 columns is widened before the
       assert.ok(widenIndex < updateCellsIndex, 'expected the widen request before updateCells');
     }
   );
+});
+
+const ELIGIBLE_INFO = JSON.stringify({
+  ...JSON.parse(INFO), eligibilityBasis: 'current-effective-active-v1', statusFetchedAt: '2026-09-22T06:50:00.000Z',
+  sourceAdCount: 3, activeAdCount: 0, inactiveAdCount: 3, statusCoverageComplete: true,
+});
+
+test('an empty snapshot is valid only with complete active-only metadata', async () => {
+  await withFakeFetch({ values: [[ELIGIBLE_INFO]] }, async () => {
+    assert.deepEqual((await readProvenSnapshot(env)).ads, []);
+  });
+  await withFakeFetch({ values: [[INFO]] }, async () => {
+    await assert.rejects(() => readProvenSnapshot(env), /Invalid/);
+  });
+});
+
+test('writing a snapshot clears previous values first so a shorter list leaves no stale ads', async () => {
+  const snapshot = { dateFrom: '2026-09-15', dateTo: '2026-09-21', timeZone: 'Europe/London', asOf: '2026-09-22T06:50:00.000Z', ads: [] };
+  await withFakeFetch(
+    (url) => (url.includes(':batchUpdate') ? {} : { sheets: [{ properties: { sheetId: 5, title: 'Proven7Day', gridProperties: { rowCount: 1000, columnCount: 7 } } }] }),
+    async (calls, requests) => {
+      await writeProvenSnapshot(env, snapshot);
+      const batch = requests.find((r) => r.url.includes(':batchUpdate')).body.requests;
+      const updates = batch.filter((r) => r.updateCells);
+      assert.equal(updates[0].updateCells.rows, undefined, 'first request clears the sheet');
+      assert.ok(updates[1].updateCells.rows.length >= 1);
+    }
+  );
+});
+
+test('metadata that disagrees with the stored rows is rejected, never rendered as zero ads', async () => {
+  const claimsOne = JSON.stringify({ ...JSON.parse(INFO), sourceAdCount: 1, activeAdCount: 1, inactiveAdCount: 0 });
+  await withFakeFetch({ values: [[claimsOne]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
+  const badCounts = JSON.stringify({ ...JSON.parse(INFO), sourceAdCount: 5, activeAdCount: 1, inactiveAdCount: 1 });
+  await withFakeFetch({ values: [[badCounts, ], ['1', 'A', 'K-BOF_PDP-CBO', 'PDP', 1, 1, 1]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
+  const negative = JSON.stringify({ ...JSON.parse(INFO), sourceAdCount: 0, activeAdCount: -1, inactiveAdCount: 1 });
+  await withFakeFetch({ values: [[negative]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
+  await withFakeFetch({ values: [[INFO], ['1', 'A', 'K-BOF_PDP-CBO', 'PDP', 1, 1, 1], ['1', 'A', 'K-BOF_PDP-CBO', 'PDP', 1, 1, 1]] }, async () => { await assert.rejects(() => readProvenSnapshot(env), /Invalid/); });
 });

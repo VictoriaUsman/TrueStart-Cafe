@@ -3,9 +3,11 @@
     { "source": "/", "destination": "/api/dashboard" }
   ],
   "crons": [
+    { "path": "/api/sync-cohorts", "schedule": "15 6 * * *" },
     { "path": "/api/sync-proven", "schedule": "50 6 * * *" },
     { "path": "/api/sync-windsor", "schedule": "0 6 * * *" },
     { "path": "/api/sync-shopify", "schedule": "10 6 * * *" },
+    { "path": "/api/sync-shopify?job=snapshot", "schedule": "5 6 * * *" },
     { "path": "/api/sync-creatives?chunk=0", "schedule": "20 6 * * *" },
     { "path": "/api/sync-creatives?chunk=1", "schedule": "25 6 * * *" },
     { "path": "/api/sync-creatives?chunk=2", "schedule": "30 6 * * *" },
@@ -14,7 +16,13 @@
     { "path": "/api/sync-creatives?chunk=5", "schedule": "45 6 * * *" }
   ],
   "functions": {
+    "api/meta-littledata.js": { "maxDuration": 60 },
+    "api/shopify-categories.js": { "maxDuration": 60 },
+    "api/cross-channel.js": { "maxDuration": 60 },
+    "api/sync-cohorts.js": { "maxDuration": 60 },
+    "api/amazon.js": { "maxDuration": 60, "includeFiles": "apps-script/**" },
     "api/bof-range.js": { "maxDuration": 60 },
+    "api/creative-dashboard.js": { "maxDuration": 60 },
     "api/sync-proven.js": { "maxDuration": 60 },
     "api/sync-windsor.js": { "maxDuration": 60 },
     "api/sync-shopify.js": { "maxDuration": 60 },

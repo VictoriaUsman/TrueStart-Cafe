@@ -104,3 +104,20 @@ test('fetchWindsorData throws when Windsor returns a body-level error (e.g. bad 
     global.fetch = originalFetch;
   }
 });
+
+test('fetchWindsorData rejects a response with no data array but accepts an explicit empty one', async () => {
+  const real = global.fetch;
+  try {
+    for (const body of [{}, { data: null }, { data: 'oops' }]) {
+      global.fetch = async () => ({ ok: true, json: async () => body });
+      await assert.rejects(
+        fetchWindsorData({ apiKey: 'k', connector: 'facebook', accountId: '1', fields: ['ad_id'], dateFrom: '2026-09-01', dateTo: '2026-09-02' }),
+        /malformed response/
+      );
+    }
+    global.fetch = async () => ({ ok: true, json: async () => ({ data: [] }) });
+    assert.deepEqual(await fetchWindsorData({ apiKey: 'k', connector: 'facebook', accountId: '1', fields: ['ad_id'], dateFrom: '2026-09-01', dateTo: '2026-09-02' }), []);
+  } finally {
+    global.fetch = real;
+  }
+});

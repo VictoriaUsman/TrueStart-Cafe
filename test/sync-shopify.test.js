@@ -27,6 +27,10 @@ function mockAll({ shopifyOk = true, sheetsOk = true } = {}) {
       return { ok: true, status: 200, json: async () => ({ access_token: 'tok' }) };
     }
     if (String(url).includes('myshopify.com')) {
+      const query = JSON.parse(opts.body).query;
+      if (query.includes('CacAccess')) return { ok: true, json: async () => ({ data: { currentAppInstallation: { accessScopes: [{ handle: 'read_orders' }, { handle: 'read_all_orders' }] } } }) };
+      if (query.includes('CancelledCacOrders')) return { ok: true, json: async () => ({ data: { orders: { nodes: [{ legacyResourceId: '123', cancelledAt: '2026-10-01T00:00:00Z' }], pageInfo: { hasNextPage: false } } } }) };
+
       if (!shopifyOk) return { ok: false, status: 401, json: async () => ({}) };
       const q = JSON.parse(opts.body).variables.q;
       const rows = q.includes('TIMESERIES month')
@@ -95,6 +99,10 @@ test('syncShopify requests a date window ending yesterday, not today', async () 
   global.fetch = mock.fn(async (url, opts) => {
     if (String(url).includes('oauth2.googleapis.com/token')) return { ok: true, status: 200, json: async () => ({ access_token: 'tok' }) };
     if (String(url).includes('myshopify.com')) {
+      const query = JSON.parse(opts.body).query;
+      if (query.includes('CacAccess')) return { ok: true, json: async () => ({ data: { currentAppInstallation: { accessScopes: [{ handle: 'read_orders' }, { handle: 'read_all_orders' }] } } }) };
+      if (query.includes('CancelledCacOrders')) return { ok: true, json: async () => ({ data: { orders: { nodes: [{ legacyResourceId: '123', cancelledAt: '2026-10-01T00:00:00Z' }], pageInfo: { hasNextPage: false } } } }) };
+
       capturedBody = JSON.parse(opts.body);
       return { ok: true, status: 200, json: async () => ({ data: { shopifyqlQuery: { tableData: null, parseErrors: [] } } }) };
     }
@@ -124,6 +132,40 @@ test('syncShopify throws a descriptive error naming missing required env vars, b
   } finally {
     global.fetch = originalFetch;
   }
+});
+
+test('sync filters both CAC sources with one cancelled-order lookup and leaves sales unfiltered', async (t) => {
+  const calls = [];
+  const base = mockAll();
+  t.mock.method(global, 'fetch', async (url, opts) => {
+    if (String(url).includes('myshopify.com')) calls.push(JSON.parse(opts.body));
+    return base(url, opts);
+  });
+  await syncShopify(ENV);
+  assert.equal(calls.filter((c) => c.query.includes('CancelledCacOrders')).length, 1);
+  const queries = calls.filter((c) => c.variables?.q).map((c) => c.variables.q);
+  const customerQueries = queries.filter((q) => q.includes('new_customers'));
+  // Each customer source runs one unfiltered query plus one cancelled-ID batch.
+  assert.equal(customerQueries.length, 4);
+  assert.equal(customerQueries.filter((q) => /WHERE order_id IN \(123\)/.test(q)).length, 2);
+  assert.doesNotMatch(queries.find((q) => q.includes('gross_sales')), /WHERE/);
+});
+
+test('failed cancellation access preserves both existing customer sheets', async (t) => {
+  const writes = [];
+  const base = mockAll();
+  t.mock.method(global, 'fetch', async (url, opts) => {
+    if (String(url).includes('myshopify.com') && JSON.parse(opts.body).query.includes('CacAccess')) {
+      return { ok: true, json: async () => ({ data: { currentAppInstallation: { accessScopes: [] } } }) };
+    }
+    if (String(url).includes('sheets.googleapis.com')) writes.push(decodeURIComponent(String(url)));
+    return base(url, opts);
+  });
+  const result = await syncShopify(ENV);
+  assert.equal(result.ShopifyTotals.ok, true);
+  assert.equal(result.ShopifyNewVsReturning.ok, false);
+  assert.equal(result.ShopifyNewCustomersMonthly.ok, false);
+  assert.ok(writes.every((url) => !url.includes('ShopifyNew')));
 });
 
 test('handler rejects requests without the correct CRON_SECRET bearer token', async () => {

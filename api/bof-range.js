@@ -1,4 +1,5 @@
 const { fetchBofData } = require('../lib/bof-data');
+const { prepareActiveAdRows } = require('../lib/transform/active-ads');
 const { buildSnapshot, accountTimeZone } = require('../lib/transform/bof-rules');
 const { renderBofTable, STATUS_LABELS } = require('../lib/render/bof-rules');
 const { escapeHtml } = require('../lib/render/table');
@@ -65,7 +66,9 @@ async function bofRange(env, query, now = new Date()) {
     };
   }
 
-  const snapshot = buildSnapshot(rows, { dateFrom: from, dateTo: to, timeZone, now });
+  // Same policy as the daily snapshot: status is current, metrics cover the selected dates.
+  const prepared = prepareActiveAdRows(rows, now);
+  const snapshot = buildSnapshot(prepared.rows, { dateFrom: from, dateTo: to, timeZone, now, eligibility: prepared.eligibility });
   const { html, counts } = renderBofTable({ ...snapshot, isDefaultWindow: false });
   return { ok: true, html, counts, dateFrom: from, dateTo: to };
 }

@@ -1,3 +1,4 @@
+const { fetchCancelledOrderIds } = require('../lib/shopify-cancelled-orders');
 // api/sync-shopify.js
 const { fetchShopifySales, fetchNewVsReturning, fetchNewCustomersByMonth } = require('../lib/shopify-sales');
 const { getAccessToken } = require('../lib/google-sheets-auth');
@@ -26,10 +27,15 @@ async function syncShopify(env) {
   const salesPromise = fetchShopifySales({
     shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN, dateFrom, dateTo,
   });
+  const cancelledOrderIds = fetchCancelledOrderIds({
+    shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN,
+  });
   const newVsReturningPromise = fetchNewVsReturning({
+    cancelledOrderIds,
     shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN, dateFrom, dateTo,
   });
   const newCustomersMonthlyPromise = fetchNewCustomersByMonth({
+    cancelledOrderIds,
     shopDomain: env.SHOPIFY_SHOP_DOMAIN, accessToken: env.SHOPIFY_ACCESS_TOKEN, dateFrom, dateTo,
   });
 
@@ -90,6 +96,11 @@ module.exports.default = async function handler(req, res) {
     return;
   }
   try {
+    // ?job=snapshot runs the daily price/stock snapshot. It shares this function because the Hobby plan caps a project at 12 functions.
+    if (new URL(req.url, 'http://localhost').searchParams.get('job') === 'snapshot') {
+      res.status(200).json(await require('../lib/sync-snapshot').syncSnapshot(process.env));
+      return;
+    }
     const results = await syncShopify(process.env);
     const allOk = Object.values(results).every((r) => r.ok);
     res.status(allOk ? 200 : 207).json(results);

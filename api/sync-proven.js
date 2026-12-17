@@ -1,15 +1,19 @@
 const { fetchBofData } = require('../lib/bof-data');
 const { sevenDayWindow, buildSnapshot, accountTimeZone } = require('../lib/transform/bof-rules');
+const { prepareActiveAdRows } = require('../lib/transform/active-ads');
 const { writeProvenSnapshot } = require('../lib/bof-snapshot');
 
 async function syncProven(env, now = new Date()) {
   if (!env.WINDSOR_API_KEY) throw new Error('Missing WINDSOR_API_KEY');
   const timeZone = accountTimeZone(env);
   const window = sevenDayWindow(now, timeZone);
-  const rows = await fetchBofData(env, window);
-  const snapshot = buildSnapshot(rows, { ...window, timeZone, now });
+  const sourceRows = await fetchBofData(env, window);
+  // Filter to currently active ads before anything is written; any status problem throws here,
+  // so the previous snapshot is preserved.
+  const { rows, eligibility } = prepareActiveAdRows(sourceRows, now);
+  const snapshot = buildSnapshot(rows, { ...window, timeZone, now, eligibility });
   await writeProvenSnapshot(env, snapshot);
-  return { ok: true, ads: snapshot.ads.length, ...window };
+  return { ok: true, ads: snapshot.ads.length, inactiveAdsExcluded: eligibility.inactiveAdCount, ...window };
 }
 
 module.exports = { syncProven };

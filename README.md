@@ -28,6 +28,50 @@ full design.
 - `npm test` — run all unit tests.
 - `vercel dev` — run the dashboard locally (requires `.env` filled in).
 
+## CAC: exclude cancelled orders
+
+Both the fixed 90-day CAC and monthly CAC trend now obtain their customer counts
+from ShopifyQL with cancelled order IDs excluded before aggregation. Cancellation
+is the only exclusion condition: subscription-tagged cancellations are excluded,
+and non-cancelled free/paid TSTRIAL orders remain included. Advertising spend and
+the daily sales query are unchanged. The shared new/returning counts displayed
+elsewhere on the dashboard also use the filtered customer report.
+
+This preserves Shopify's native first-purchase classification, rather than moving
+acquisition to a customer's first non-cancelled purchase. It does not subtract a
+fixed order count from distinct customer counts.
+
+`lib/shopify-cancelled-orders.js` pages through all cancelled orders once per sync,
+including historical orders, and shares the IDs between both customer queries.
+The token used by `SHOPIFY_ACCESS_TOKEN` must have `read_orders` (or `write_orders`)
+and `read_all_orders`. If scope checks, pagination, or filtered queries fail, the
+affected customer sheets are not overwritten; previously stored CAC remains stale.
+There is no fallback to newly fetched unfiltered counts. Check the sync response
+for failures before treating a dashboard refresh as corrected.
+
+Read-only comparison, using the same token as the sync:
+
+```powershell
+node --env-file=.env --env-file=.env.local scripts/verify-cancelled-cac.js 2026-10-01 2026-10-14
+```
+
+Cancelled order IDs are sent to ShopifyQL in batches of 250 (`WHERE order_id IN (...)`),
+because a single query listing every ID exceeds ShopifyQL's length limit. Each new/returning
+flag belongs to one order, so the batch counts are summed and subtracted from the unfiltered
+totals, per month for the monthly trend. Corrected counts are unverified until the verifier
+has run against the live store; a query limit or timeout fails the refresh rather than
+publishing a partial correction.
+
+After updating the app's granted scopes and local/deployed token, run the verifier
+and inspect the before/after counts, then deploy and run the normal authenticated
+`/api/sync-shopify` refresh. It rebuilds the existing 90-day reporting window;
+the policy itself is not restricted to the October incident. Older archived sheet
+exports require a separate backfill. No production sheets were changed during
+the implementation checks.
+
+References: [Shopify sales schema](https://shopify.dev/docs/api/shopifyql/latest/schemas/sales_revenue/sales)
+and [ShopifyQL WHERE](https://shopify.dev/docs/api/shopifyql/latest/syntax/where).
+
 ## BOF purchase metrics
 
 `K-TS_UK_BOF_Sales Retargeting` is the confirmed Taster campaign. Its ads use
