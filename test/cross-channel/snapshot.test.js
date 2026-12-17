@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { HEADER, fetchVariantSnapshot, snapshotRows } = require('../../lib/shopify-snapshot');
-const { syncSnapshot } = require('../../api/sync-snapshot');
+const { syncSnapshot } = require('../../lib/sync-snapshot');
 const { deriveSnapshotSignals, parseRecords, fetchSnapshotEvents } = require('../../lib/cross-channel/sources/snapshot-signals');
 
 const env = { SHOPIFY_SHOP_DOMAIN: 'x', SHOPIFY_ACCESS_TOKEN: 't', GOOGLE_SHEET_ID: 's', GOOGLE_SERVICE_ACCOUNT_EMAIL: 'e', GOOGLE_SERVICE_ACCOUNT_KEY: 'k' };
@@ -77,4 +77,16 @@ test('range read: only the needed date runs are requested, header always, out-of
     assert.ok(calls.every(c => !/2026-01/.test(decodeURIComponent(c))));
     assert.match(decodeURIComponent(calls[1]), /A4:L6.*A8:L8/);
   } finally { delete global.fetch; }
+});
+
+test('cron route: sync-shopify runs the snapshot only with ?job=snapshot and still needs the cron secret', async () => {
+  process.env.CRON_SECRET = 'sek';
+  const handler = require('../../api/sync-shopify').default;
+  const out = () => { const r = { code: null, body: null, status(c) { r.code = c; return r; }, json(b) { r.body = b; return r; }, send(b) { r.body = b; return r; } }; return r; };
+  const denied = out();
+  await handler({ url: '/api/sync-shopify?job=snapshot', headers: {} }, denied);
+  assert.equal(denied.code, 401);
+  const failing = out(); // no Shopify/Google env in tests: the snapshot branch must fail on its own configuration check
+  await handler({ url: '/api/sync-shopify?job=snapshot', headers: { authorization: 'Bearer sek' } }, failing);
+  assert.equal(failing.code, 500); assert.match(failing.body.error, /Missing required environment variable/);
 });
