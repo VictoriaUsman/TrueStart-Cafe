@@ -82,3 +82,20 @@ test('approved campaign mapping file: every row is valid and allocates to a know
     assert.equal(allocateCampaign(rows, r.platform, r.account_id, r.campaign_id, '2026-12-01')[0].category, r.category);
   }
 });
+
+test('Starter-offer revenue: whole orders that used a Starter Pack discount, summed per day; long ranges split', async () => {
+  const { fetchStarterOfferDaily } = require('../../lib/cross-channel/sources/shopify');
+  const calls = [];
+  const fake = async (_url, opts) => {
+    const q = JSON.parse(opts.body).variables.q; calls.push(q);
+    const rows = /discount_name/.test(q) ? [{ day: '2026-12-01', order_id: '1', net_sales: '10' }, { day: '2026-12-02', order_id: '2', net_sales: '4' }]
+      : [{ day: '2026-12-01', order_id: '1', net_sales: '40' }, { day: '2026-12-01', order_id: '3', net_sales: '99' }, { day: '2026-12-02', order_id: '2', net_sales: '25' }];
+    return { ok: true, json: async () => ({ data: { shopifyqlQuery: { parseErrors: [], tableData: { rows } } } }) };
+  };
+  const r = await fetchStarterOfferDaily(env, '2026-12-01', '2026-12-02', fake);
+  assert.deepEqual(r.days, [{ day: '2026-12-01', value: 40 }, { day: '2026-12-02', value: 25 }]);
+  assert.equal(r.orders, 2);
+  await assert.rejects(fetchStarterOfferDaily({}, '2026-12-01', '2026-12-02', fake), /not configured/);
+  const bad = async () => ({ ok: true, json: async () => ({ data: { shopifyqlQuery: { parseErrors: ['x'], tableData: { rows: [] } } } }) });
+  await assert.rejects(fetchStarterOfferDaily(env, '2026-12-01', '2026-12-02', bad), /failed/);
+});
