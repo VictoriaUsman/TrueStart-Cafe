@@ -18,7 +18,7 @@
     const sig = e => SIGNALS[e.type] || SIGNALS.promo;
     const counts = {}; r.events.forEach(e => { counts[e.type] = (counts[e.type] || 0) + 1; });
     const filters = Object.keys(SIGNALS).map(t => `<label style="color:${SIGNALS[t][1]}"><input type="checkbox" data-sig="${t}" ${hidden.has(t) ? '' : 'checked'}> ${esc(SIGNALS[t][0])} (${counts[t] || 0})</label>`).join(' ');
-    const events = r.events.length ? '<ul id="cc-events">' + r.events.map(e => `<li data-type="${esc(e.type)}"><span style="color:${sig(e)[1]}">&#9679;</span> <b>${esc(e.title)}</b> <span style="color:#666">(${esc(sig(e)[0])}${e.side ? ', ' + esc(SIDE[e.side] || e.side) : ''}${e.channel ? ', ' + esc(e.channel) : ''}, ${esc(e.status)}${e.auto ? ', automatic' : ''})</span> ${esc(String(e.start_at).slice(0, 10))}${e.end_at !== e.start_at ? ' – ' + esc(String(e.end_at).slice(0, 10)) : ''}</li>`).join('') + '</ul>' : '<p>No signals in this range yet.</p>';
+    const events = r.events.length ? '<div style="overflow:auto;max-height:420px"><table id="cc-events"><thead><tr><th>Type</th><th>Signal</th><th>Side · channel</th><th>Status</th><th>Start</th><th>End</th><th>Source</th></tr></thead><tbody>' + r.events.map(e => `<tr data-type="${esc(e.type)}"><td><span style="color:${sig(e)[1]}">&#9679;</span> ${esc(sig(e)[0])}</td><th scope="row" style="font-weight:600">${esc(e.title)}</th><td>${esc(SIDE[e.side] || e.side || (e.channel ? '' : '—'))}${e.channel && e.channel !== (SIDE[e.side] || e.side) ? (e.side ? ' · ' : '') + esc(e.channel) : ''}</td><td>${esc(e.status)}</td><td>${esc(String(e.start_at).slice(0, 10))}</td><td>${esc(String(e.end_at).slice(0, 10))}</td><td>${e.auto ? 'Automatic' : 'Manual log'}</td></tr>`).join('') + '</tbody></table></div>' : '<p>No signals in this range yet.</p>';
     host.innerHTML = `<div class="note"><b>Cross-Channel Demand · ${esc(r.start)} to ${esc(r.end)} (${esc(r.granularity)})</b><br>${r.caveats.map(esc).join('<br>')}</div>
     <div class="card p"><h2>Blended efficiency</h2><p role="status">${r.blended.value === null ? 'Not shown — ' + esc(r.blended.reason) : esc(r.blended.value.toFixed(3))}</p></div>
     <div class="card p"><h2>Spend and sales</h2>
@@ -56,7 +56,7 @@
       host.querySelector('#cc-chart').innerHTML = svg + '</svg>';
     };
     host.querySelector('#cc-legend').addEventListener('change', draw);
-    host.querySelector('#cc-sig-filter').addEventListener('change', e => { const t = e.target.dataset.sig; if (e.target.checked) hidden.delete(t); else hidden.add(t); host.querySelectorAll('#cc-events li').forEach(li => { li.hidden = hidden.has(li.dataset.type); }); draw(); });
+    host.querySelector('#cc-sig-filter').addEventListener('change', e => { const t = e.target.dataset.sig; if (e.target.checked) hidden.delete(t); else hidden.add(t); host.querySelectorAll('#cc-events tbody tr').forEach(tr => { tr.hidden = hidden.has(tr.dataset.type); }); draw(); });
     draw();
   }
   async function load() {
