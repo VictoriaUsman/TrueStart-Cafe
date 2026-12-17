@@ -68,3 +68,17 @@ test('report merges manual, Shopify and derived signals inside the range and sho
   const themes = report.sources.find(s => s.id === 'shopify-themes');
   assert.equal(themes.status, 'unavailable'); assert.match(themes.note, /read_themes/);
 });
+
+test('approved campaign mapping file: every row is valid and allocates to a known category', () => {
+  const { CATEGORIES } = require('../../lib/shopify-categories');
+  const { allocateCampaign } = require('../../lib/cross-channel/mappings');
+  const rows = require('../../lib/cross-channel/data/campaign-mapping.json');
+  assert.ok(rows.length > 0);
+  const keys = new Set();
+  for (const r of rows) {
+    assert.ok(CATEGORIES.includes(r.category), r.category);
+    assert.equal(r.approval_status, 'approved');
+    const k = r.platform + r.campaign_id; assert.ok(!keys.has(k), 'duplicate ' + k); keys.add(k);
+    assert.equal(allocateCampaign(rows, r.platform, r.account_id, r.campaign_id, '2026-12-01')[0].category, r.category);
+  }
+});
