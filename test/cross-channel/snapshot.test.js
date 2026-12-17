@@ -49,12 +49,32 @@ test('items that keep selling at zero stock, untracked items and unchanged price
   assert.equal(open[0].end_at, '2026-12-02', 'still out of stock on the latest snapshot');
 });
 test('snapshot reader: header check, missing tab and too-little history are reported, never silent', async () => {
+  const R = { start: '2026-12-01', end: '2026-12-14' };
   const good = [HEADER, ['2026-12-01', '1', 'A', 'P', '', 't', '10', '', '5', 'yes', 'no', 'yes']];
   assert.equal(parseRecords(good)[0].price, 10);
   assert.throws(() => parseRecords([['x']]), /header/);
   const gt = async () => 'tok';
-  assert.match((await fetchSnapshotEvents({}, {})).unavailable, /not configured/);
-  assert.match((await fetchSnapshotEvents(env, { getAccessToken: gt, readRows: async () => { throw new Error('Sheets read failed (400)'); } })).unavailable, /not run/);
-  assert.match((await fetchSnapshotEvents(env, { getAccessToken: gt, readRows: async () => good })).unavailable, /at least 2/);
-  await assert.rejects(fetchSnapshotEvents(env, { getAccessToken: gt, readRows: async () => { throw new Error('Sheets read failed (500)'); } }), /500/);
+  assert.match((await fetchSnapshotEvents({}, R)).unavailable, /not configured/);
+  assert.match((await fetchSnapshotEvents(env, R, { getAccessToken: gt, readRowsBetween: async () => { throw new Error('Sheets read failed (400)'); } })).unavailable, /not run/);
+  assert.match((await fetchSnapshotEvents(env, R, { getAccessToken: gt, readRowsBetween: async () => good })).unavailable, /at least 2/);
+  await assert.rejects(fetchSnapshotEvents(env, R, { getAccessToken: gt, readRowsBetween: async () => { throw new Error('Sheets read failed (500)'); } }), /500/);
+});
+
+test('range read: only the needed date runs are requested, header always, out-of-order rows tolerated', async () => {
+  const { readRowsBetween } = require('../../lib/google-sheets-writer');
+  const col = ['snapshot_date', '2026-01-01', '2026-01-01', '2026-11-20', '2026-11-20', '2026-12-05', '2026-01-02', '2026-12-06'];
+  const calls = [];
+  global.fetch = async url => {
+    calls.push(String(url));
+    if (/values\/[^:?]*A%3AA/.test(url)) return { ok: true, json: async () => ({ values: col.map(d => [d]) }) };
+    const rows = { 'A1:L1': [HEADER], 'A4:L6': [['2026-11-20', 'a'], ['2026-11-20', 'b'], ['2026-12-05', 'c']], 'A8:L8': [['2026-12-06', 'd']] };
+    const ranges = [...String(url).matchAll(/ranges=([^&]+)/g)].map(m => decodeURIComponent(m[1]).split('!')[1]);
+    return { ok: true, json: async () => ({ valueRanges: ranges.map(r => ({ values: rows[r] })) }) };
+  };
+  try {
+    const out = await readRowsBetween({ accessToken: 't', sheetId: 's', tabName: 'ShopifySnapshots', from: '2026-11-15', to: '2026-12-14' });
+    assert.equal(out.length, 1 + 4); assert.deepEqual(out[0], HEADER);
+    assert.ok(calls.every(c => !/2026-01/.test(decodeURIComponent(c))));
+    assert.match(decodeURIComponent(calls[1]), /A4:L6.*A8:L8/);
+  } finally { delete global.fetch; }
 });
